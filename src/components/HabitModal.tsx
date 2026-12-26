@@ -100,40 +100,30 @@ export const HabitModal: React.FC<HabitModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/30 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="habit-modal-title"
     >
-      <div className="planner-card w-full max-w-md p-6 animate-page-in">
+      <div className="haven-glass rounded-[28px] w-full max-w-md p-6 text-white animate-page-in">
         <div className="flex items-center justify-between mb-5">
-          <h2
-            id="habit-modal-title"
-            className="font-display text-2xl font-semibold"
-            style={{ color: 'var(--text-plum)' }}
-          >
+          <h2 id="habit-modal-title" className="text-2xl font-semibold text-white">
             {editingHabit ? 'Edit Habit' : 'New Habit'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-lg cursor-pointer"
-            style={{ color: 'var(--text-muted)' }}
+            className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
         {error && (
           <div
             role="alert"
-            className="mb-4 p-3 rounded-xl text-xs"
-            style={{
-              backgroundColor: 'var(--bg-blush)',
-              border: '1px solid var(--accent-secondary)',
-              color: 'var(--text-plum)',
-            }}
+            className="mb-4 p-3 rounded-xl text-xs bg-rose-500/25 border border-rose-300/40 text-white"
           >
             {error}
           </div>
@@ -143,8 +133,7 @@ export const HabitModal: React.FC<HabitModalProps> = ({
           <div>
             <label
               htmlFor="habit-name"
-              className="block text-xs font-medium mb-1.5"
-              style={{ color: 'var(--text-muted)' }}
+              className="block text-xs font-medium mb-1.5 text-white/75"
             >
               Habit Name
             </label>
@@ -154,20 +143,14 @@ export const HabitModal: React.FC<HabitModalProps> = ({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g., Morning walk, Read 15 pages"
-              className="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none"
-              style={{
-                backgroundColor: 'var(--bg-cream)',
-                borderColor: 'var(--border-delicate)',
-                color: 'var(--text-plum)',
-              }}
+              className="haven-input w-full px-3.5 py-2.5 text-sm"
             />
           </div>
 
           <div>
             <label
               htmlFor="habit-target"
-              className="block text-xs font-medium mb-1.5"
-              style={{ color: 'var(--text-muted)' }}
+              className="block text-xs font-medium mb-1.5 text-white/75"
             >
               Daily Target
             </label>
@@ -177,20 +160,14 @@ export const HabitModal: React.FC<HabitModalProps> = ({
               value={target}
               onChange={(e) => setTarget(e.target.value)}
               placeholder="e.g., 15 min, 2 L, 06:30"
-              className="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none"
-              style={{
-                backgroundColor: 'var(--bg-cream)',
-                borderColor: 'var(--border-delicate)',
-                color: 'var(--text-plum)',
-              }}
+              className="haven-input w-full px-3.5 py-2.5 text-sm"
             />
           </div>
 
           <div>
             <label
               htmlFor="habit-category"
-              className="block text-xs font-medium mb-1.5"
-              style={{ color: 'var(--text-muted)' }}
+              className="block text-xs font-medium mb-1.5 text-white/75"
             >
               Category
             </label>
@@ -198,12 +175,7 @@ export const HabitModal: React.FC<HabitModalProps> = ({
               id="habit-category"
               value={category}
               onChange={(e) => setCategory(e.target.value as HabitCategory)}
-              className="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none"
-              style={{
-                backgroundColor: 'var(--bg-cream)',
-                borderColor: 'var(--border-delicate)',
-                color: 'var(--text-plum)',
-              }}
+              className="haven-input w-full px-3.5 py-2.5 text-sm"
             >
               {HABIT_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -216,8 +188,7 @@ export const HabitModal: React.FC<HabitModalProps> = ({
           <div>
             <label
               htmlFor="habit-frequency"
-              className="block text-xs font-medium mb-1.5"
-              style={{ color: 'var(--text-muted)' }}
+              className="block text-xs font-medium mb-1.5 text-white/75"
             >
               Frequency
             </label>
@@ -225,12 +196,7 @@ export const HabitModal: React.FC<HabitModalProps> = ({
               id="habit-frequency"
               value={frequency}
               onChange={(e) => setFrequency(e.target.value as HabitFrequency)}
-              className="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none"
-              style={{
-                backgroundColor: 'var(--bg-cream)',
-                borderColor: 'var(--border-delicate)',
-                color: 'var(--text-plum)',
-              }}
+              className="haven-input w-full px-3.5 py-2.5 text-sm"
             >
               {HABIT_FREQUENCIES.map((freq) => (
                 <option key={freq.value} value={freq.value}>
@@ -242,10 +208,7 @@ export const HabitModal: React.FC<HabitModalProps> = ({
 
           {frequency === 'custom' && (
             <div>
-              <span
-                className="block text-xs font-medium mb-2"
-                style={{ color: 'var(--text-muted)' }}
-              >
+              <span className="block text-xs font-medium mb-2 text-white/75">
                 Select Days
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -256,15 +219,15 @@ export const HabitModal: React.FC<HabitModalProps> = ({
                       key={opt.day}
                       type="button"
                       onClick={() => toggleCustomDay(opt.day)}
-                      className="px-2.5 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition-colors"
+                      className="px-2.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer transition-colors"
                       style={{
-                        backgroundColor: selected
-                          ? 'var(--accent-primary)'
-                          : 'var(--bg-cream)',
-                        color: selected ? '#FFFFFF' : 'var(--text-plum)',
+                        background: selected
+                          ? 'var(--haven-grad)'
+                          : 'rgba(255,255,255,0.08)',
+                        color: selected ? '#142a26' : '#ffffff',
                         borderColor: selected
-                          ? 'var(--accent-primary)'
-                          : 'var(--border-delicate)',
+                          ? 'rgba(255,255,255,0.45)'
+                          : 'rgba(255,255,255,0.18)',
                       }}
                     >
                       {opt.label}
@@ -279,22 +242,14 @@ export const HabitModal: React.FC<HabitModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-sm font-medium border cursor-pointer"
-              style={{
-                borderColor: 'var(--border-delicate)',
-                color: 'var(--text-muted)',
-              }}
+              className="px-4 py-2 rounded-full text-sm font-medium border border-white/20 text-white/80 hover:bg-white/10 cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 rounded-xl text-sm font-semibold text-white cursor-pointer disabled:opacity-60"
-              style={{
-                background:
-                  'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
-              }}
+              className="haven-btn-mint px-5 py-2 rounded-full text-sm cursor-pointer disabled:opacity-60"
             >
               {saving ? 'Saving...' : editingHabit ? 'Save Changes' : 'Add Habit'}
             </button>

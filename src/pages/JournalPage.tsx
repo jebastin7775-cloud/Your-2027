@@ -60,48 +60,37 @@ export const JournalPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 text-white">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1
-            className="font-display text-3xl font-semibold"
-            style={{ color: 'var(--text-plum)' }}
-          >
+          <h1 className="text-2xl sm:text-3xl font-semibold text-white">
             Private Journal
           </h1>
-          <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-sm text-white/65">
             A quiet, private space for daily reflections—visible only to you.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <Calendar className="w-4 h-4" style={{ color: 'var(--accent-primary)' }} />
+          <Calendar className="w-4 h-4" style={{ color: 'var(--haven-m2)' }} />
           <input
             aria-label="Journal date"
             type="date"
             value={selectedDate}
             onChange={(e) => e.target.value && setSelectedDate(e.target.value)}
-            className="px-3 py-2 rounded-xl border text-xs font-medium outline-none"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border-delicate)',
-              color: 'var(--text-plum)',
-            }}
+            className="haven-input px-3 py-2 text-xs font-medium"
           />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Editor */}
         <form
           onSubmit={(e) => void handleSave(e)}
-          className="planner-card p-6 lg:col-span-2 space-y-5"
+          className="haven-card p-5 sm:p-6 lg:col-span-2 space-y-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2
-              className="font-display text-2xl font-semibold"
-              style={{ color: 'var(--text-plum)' }}
-            >
+            <h2 className="text-xl font-semibold text-white">
               {formatReadableDate(selectedDate)}
             </h2>
             {existingEntry && (
@@ -109,11 +98,7 @@ export const JournalPage: React.FC = () => {
                 type="button"
                 onClick={() => void handleDelete()}
                 aria-label="Delete entry"
-                className="inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg border cursor-pointer"
-                style={{
-                  borderColor: 'var(--border-delicate)',
-                  color: 'var(--text-muted)',
-                }}
+                className="inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-white cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 Delete
@@ -123,10 +108,7 @@ export const JournalPage: React.FC = () => {
 
           {/* Mood */}
           <div>
-            <span
-              className="block text-xs font-medium mb-2"
-              style={{ color: 'var(--text-muted)' }}
-            >
+            <span className="block text-xs font-medium mb-2 text-white/70">
               How did today feel?
             </span>
             <div className="flex flex-wrap gap-2">
@@ -137,15 +119,15 @@ export const JournalPage: React.FC = () => {
                     key={m.value}
                     type="button"
                     onClick={() => setMood(m.value)}
-                    className="px-3 py-1.5 rounded-full text-xs font-medium border cursor-pointer transition-colors"
+                    className="px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer transition-colors"
                     style={{
-                      backgroundColor: active
-                        ? 'var(--bg-lavender)'
-                        : 'var(--bg-cream)',
+                      background: active
+                        ? 'var(--haven-grad)'
+                        : 'rgba(255,255,255,0.08)',
                       borderColor: active
-                        ? 'var(--accent-primary)'
-                        : 'var(--border-delicate)',
-                      color: 'var(--text-plum)',
+                        ? 'rgba(255,255,255,0.45)'
+                        : 'rgba(255,255,255,0.16)',
+                      color: active ? '#142a26' : '#ffffff',
                     }}
                   >
                     {m.emoji} {m.label}
@@ -161,8 +143,7 @@ export const JournalPage: React.FC = () => {
               <div key={p.key}>
                 <label
                   htmlFor={`prompt-${p.key}`}
-                  className="block text-xs font-semibold mb-1.5"
-                  style={{ color: 'var(--text-plum)' }}
+                  className="block text-xs font-semibold mb-1.5 text-white/90"
                 >
                   {p.label}
                 </label>
@@ -174,12 +155,7 @@ export const JournalPage: React.FC = () => {
                     setPrompts((prev) => ({ ...prev, [p.key]: e.target.value }))
                   }
                   placeholder={p.placeholder}
-                  className="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none resize-y"
-                  style={{
-                    backgroundColor: 'var(--bg-cream)',
-                    borderColor: 'var(--border-delicate)',
-                    color: 'var(--text-plum)',
-                  }}
+                  className="haven-input w-full px-3.5 py-2.5 text-sm resize-y"
                 />
               </div>
             ))}
@@ -189,8 +165,7 @@ export const JournalPage: React.FC = () => {
           <div>
             <label
               htmlFor="journal-free-notes"
-              className="block text-xs font-semibold mb-1.5"
-              style={{ color: 'var(--text-plum)' }}
+              className="block text-xs font-semibold mb-1.5 text-white/90"
             >
               Free-form thoughts
             </label>
@@ -200,26 +175,17 @@ export const JournalPage: React.FC = () => {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Anything else on your mind today..."
-              className="w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none resize-y"
-              style={{
-                backgroundColor: 'var(--bg-cream)',
-                borderColor: 'var(--border-delicate)',
-                color: 'var(--text-plum)',
-              }}
+              className="haven-input w-full px-3.5 py-2.5 text-sm resize-y"
             />
           </div>
 
           <div className="flex items-center justify-between pt-1">
-            <span className="text-xs" style={{ color: 'var(--accent-primary)' }}>
+            <span className="text-xs" style={{ color: 'var(--haven-m2)' }}>
               {savedNotice ? 'Entry saved privately ♡' : ''}
             </span>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-semibold text-white cursor-pointer"
-              style={{
-                background:
-                  'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
-              }}
+              className="haven-btn-mint inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm cursor-pointer"
             >
               <Save className="w-4 h-4" />
               Save Entry
@@ -228,19 +194,14 @@ export const JournalPage: React.FC = () => {
         </form>
 
         {/* Past Entries Sidebar */}
-        <aside className="planner-card p-5 space-y-3 h-fit">
-          <h2
-            className="font-display text-xl font-semibold"
-            style={{ color: 'var(--text-plum)' }}
-          >
-            Past Entries
-          </h2>
+        <aside className="haven-card p-5 space-y-3 h-fit">
+          <h2 className="text-lg font-semibold text-white">Past Entries</h2>
           {journalEntries.length === 0 ? (
-            <p className="text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs leading-relaxed text-white/65">
               Your saved journal pages will appear here so you can revisit them anytime.
             </p>
           ) : (
-            <div className="space-y-2 max-h-[520px] overflow-y-auto pr-1">
+            <div className="haven-scroll space-y-2 max-h-[520px] overflow-y-auto pr-1">
               {journalEntries.map((entry) => {
                 const active = entry.date === selectedDate;
                 const preview =
@@ -253,24 +214,17 @@ export const JournalPage: React.FC = () => {
                     key={entry.id}
                     type="button"
                     onClick={() => setSelectedDate(entry.date)}
-                    className="w-full text-left p-3 rounded-xl border transition-colors cursor-pointer"
-                    style={{
-                      backgroundColor: active
-                        ? 'var(--bg-lavender)'
-                        : 'var(--bg-cream)',
-                      borderColor: active
-                        ? 'var(--accent-primary)'
-                        : 'var(--border-delicate)',
-                    }}
+                    className={`w-full text-left p-3 rounded-2xl border transition-colors cursor-pointer ${
+                      active
+                        ? 'haven-mint-card'
+                        : 'bg-white/6 border-white/14 hover:bg-white/12 text-white'
+                    }`}
                   >
-                    <div className="flex items-center justify-between text-xs font-semibold" style={{ color: 'var(--text-plum)' }}>
+                    <div className="flex items-center justify-between text-xs font-semibold">
                       <span>{entry.date}</span>
                       {entry.mood && <span>{entry.mood}</span>}
                     </div>
-                    <p
-                      className="text-xs mt-1 line-clamp-2"
-                      style={{ color: 'var(--text-muted)' }}
-                    >
+                    <p className="text-xs mt-1 line-clamp-2 opacity-80">
                       {preview}
                     </p>
                   </button>

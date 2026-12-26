@@ -7,6 +7,7 @@ import { ThemeProvider } from './contexts/ThemeContext';
 import { AuthPage } from './pages/AuthPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { HabitsPage } from './pages/HabitsPage';
+import { HavenPage } from './pages/HavenPage';
 import { JournalPage } from './pages/JournalPage';
 import { MonthlyProgressPage } from './pages/MonthlyProgressPage';
 import { SettingsPage } from './pages/SettingsPage';
@@ -19,11 +20,13 @@ function AuthenticatedApp() {
   const [activeTab, setActiveTab] = useState<AppTab>('dashboard');
   const [modalOpen, setModalOpen] = useState(false);
   const [editingHabit, setEditingHabit] = useState<Habit | null>(null);
+  const [roomBrightness, setRoomBrightness] = useState(72);
+  const [roomLightsOn, setRoomLightsOn] = useState(true);
 
   if (loading) {
     return (
-      <div className="soft-gradient-bg min-h-screen flex items-center justify-center">
-        <p className="font-display text-2xl" style={{ color: 'var(--text-plum)' }}>
+      <div className="haven-shell fixed inset-0 bg-[#1b1a14] flex items-center justify-center">
+        <p className="text-xl font-semibold text-white">
           Preparing your space...
         </p>
       </div>
@@ -46,7 +49,13 @@ function AuthenticatedApp() {
 
   return (
     <>
-      <Layout activeTab={activeTab} onSelectTab={setActiveTab}>
+      <Layout
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        onOpenNewHabit={openNewHabit}
+        roomBrightness={roomBrightness}
+        roomLightsOn={roomLightsOn}
+      >
         {activeTab === 'dashboard' && (
           <DashboardPage
             onOpenNewHabit={openNewHabit}
@@ -62,6 +71,14 @@ function AuthenticatedApp() {
         {activeTab === 'monthly' && <MonthlyProgressPage />}
         {activeTab === 'yearly' && <YearlyOverviewPage />}
         {activeTab === 'journal' && <JournalPage />}
+        {activeTab === 'haven' && (
+          <HavenPage
+            brightness={roomBrightness}
+            onBrightnessChange={setRoomBrightness}
+            lightsOn={roomLightsOn}
+            onLightsChange={setRoomLightsOn}
+          />
+        )}
         {activeTab === 'settings' && <SettingsPage />}
       </Layout>
 

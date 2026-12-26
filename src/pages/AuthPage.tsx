@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
 import { Lock, Mail, Sparkles, User } from 'lucide-react';
-import { BotanicalAccents } from '../components/BotanicalAccents';
-import { Logo } from '../components/Logo';
 import { useAuth } from '../contexts/AuthContext';
 import { validateEmail, validatePassword } from '../utils/validation';
+import '../styles/haven.css';
+
+const ROOM_VIDEO =
+  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261118_005751_ccbea518-0364-45d9-8951-be0c8e36bd0a.mp4';
+const ROOM_POSTER =
+  'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_005657_e8371ddf-b918-4539-b7c2-07cd5010e4e6.png&w=1920&q=85';
 
 export const AuthPage: React.FC = () => {
   const { signInWithGoogle, signInWithEmail, signUpWithEmail, isFirebaseMode } =
@@ -62,50 +66,56 @@ export const AuthPage: React.FC = () => {
   };
 
   return (
-    <div className="soft-gradient-bg min-h-screen flex items-center justify-center p-4 relative">
-      <BotanicalAccents />
-      <div className="w-full max-w-md relative z-10 animate-page-in">
-        <div className="text-center mb-7">
-          <div className="inline-flex justify-center mb-3">
-            <Logo size={46} showWordmark />
+    <div className="haven-shell fixed inset-0 overflow-y-auto flex items-center justify-center p-4">
+      {/* Full-screen Room Video Background */}
+      <div className="fixed -inset-[3%] z-0 pointer-events-none">
+        <video
+          className="w-full h-full object-cover"
+          src={ROOM_VIDEO}
+          poster={ROOM_POSTER}
+          autoPlay
+          loop
+          muted
+          playsInline
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at center, rgba(20,18,14,0.22) 0%, rgba(20,18,14,0.52) 100%)',
+          }}
+        />
+      </div>
+
+      <div className="w-full max-w-md relative z-10 animate-page-in text-white">
+        <div className="text-center mb-6">
+          <div className="inline-flex items-center gap-2.5 mb-2">
+            <span
+              className="w-3.5 h-3.5 rounded-full"
+              style={{ background: 'var(--haven-grad)' }}
+            />
+            <span className="text-3xl font-semibold tracking-tight text-white">
+              Your 2027
+            </span>
           </div>
-          <p
-            className="text-sm italic"
-            style={{ color: 'var(--text-muted)' }}
-          >
+          <p className="text-sm italic text-white/80">
             A little space to grow, one day at a time ♡
           </p>
         </div>
 
-        <div className="planner-card p-6 sm:p-8">
+        <div className="haven-glass rounded-[32px] p-6 sm:p-8">
           <div className="flex items-center justify-between mb-6">
-            <h1
-              className="font-display text-2xl font-semibold"
-              style={{ color: 'var(--text-plum)' }}
-            >
+            <h1 className="text-2xl font-semibold text-white">
               {mode === 'signin' ? 'Welcome back' : 'Create your space'}
             </h1>
-            <span
-              className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full"
-              style={{
-                backgroundColor: 'var(--bg-lavender)',
-                color: 'var(--text-plum)',
-              }}
-            >
-              <Sparkles className="w-3 h-3" />
+            <span className="inline-flex items-center gap-1 text-xs px-3 py-1 rounded-full bg-white/15 text-white">
+              <Sparkles className="w-3 h-3" style={{ color: 'var(--haven-m1)' }} />
               2027
             </span>
           </div>
 
           {!isFirebaseMode && (
-            <div
-              className="mb-5 p-3 rounded-xl text-xs leading-relaxed"
-              style={{
-                backgroundColor: 'var(--bg-blush)',
-                color: 'var(--text-plum)',
-                border: '1px solid var(--border-delicate)',
-              }}
-            >
+            <div className="mb-5 p-3 rounded-2xl text-xs leading-relaxed bg-white/10 border border-white/18 text-white/90">
               <strong>Local Preview Mode:</strong> Firebase keys are not set in{' '}
               <code>.env</code> yet. Create an account below to test everything
               locally with per-user data isolation.
@@ -115,12 +125,7 @@ export const AuthPage: React.FC = () => {
           {error && (
             <div
               role="alert"
-              className="mb-4 p-3 rounded-xl text-xs"
-              style={{
-                backgroundColor: 'var(--bg-blush)',
-                border: '1px solid var(--accent-secondary)',
-                color: 'var(--text-plum)',
-              }}
+              className="mb-4 p-3 rounded-2xl text-xs bg-rose-500/25 border border-rose-300/40 text-white"
             >
               {error}
             </div>
@@ -130,12 +135,7 @@ export const AuthPage: React.FC = () => {
             type="button"
             onClick={() => void handleGoogle()}
             disabled={submitting || !isFirebaseMode}
-            className="w-full py-2.5 px-4 rounded-xl border text-sm font-medium flex items-center justify-center gap-2.5 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border-delicate)',
-              color: 'var(--text-plum)',
-            }}
+            className="w-full py-2.5 px-4 rounded-full border border-white/25 bg-white/12 hover:bg-white/20 text-sm font-semibold text-white flex items-center justify-center gap-2.5 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -147,17 +147,9 @@ export const AuthPage: React.FC = () => {
           </button>
 
           <div className="my-5 flex items-center gap-3">
-            <div
-              className="h-px flex-1"
-              style={{ backgroundColor: 'var(--border-delicate)' }}
-            />
-            <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
-              or with email
-            </span>
-            <div
-              className="h-px flex-1"
-              style={{ backgroundColor: 'var(--border-delicate)' }}
-            />
+            <div className="h-px flex-1 bg-white/18" />
+            <span className="text-xs text-white/60">or with email</span>
+            <div className="h-px flex-1 bg-white/18" />
           </div>
 
           <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
@@ -165,28 +157,19 @@ export const AuthPage: React.FC = () => {
               <div>
                 <label
                   htmlFor="auth-name"
-                  className="block text-xs font-medium mb-1.5"
-                  style={{ color: 'var(--text-muted)' }}
+                  className="block text-xs font-medium mb-1.5 text-white/75"
                 >
                   Your Name
                 </label>
                 <div className="relative">
-                  <User
-                    className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2"
-                    style={{ color: 'var(--text-muted)' }}
-                  />
+                  <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-white/55" />
                   <input
                     id="auth-name"
                     type="text"
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
                     placeholder="How should we greet you?"
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-sm outline-none focus:ring-2"
-                    style={{
-                      backgroundColor: 'var(--bg-cream)',
-                      borderColor: 'var(--border-delicate)',
-                      color: 'var(--text-plum)',
-                    }}
+                    className="haven-input w-full pl-10 pr-3.5 py-2.5 text-sm"
                   />
                 </div>
               </div>
@@ -195,28 +178,19 @@ export const AuthPage: React.FC = () => {
             <div>
               <label
                 htmlFor="auth-email"
-                className="block text-xs font-medium mb-1.5"
-                style={{ color: 'var(--text-muted)' }}
+                className="block text-xs font-medium mb-1.5 text-white/75"
               >
                 Email
               </label>
               <div className="relative">
-                <Mail
-                  className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2"
-                  style={{ color: 'var(--text-muted)' }}
-                />
+                <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-white/55" />
                 <input
                   id="auth-email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-sm outline-none focus:ring-2"
-                  style={{
-                    backgroundColor: 'var(--bg-cream)',
-                    borderColor: 'var(--border-delicate)',
-                    color: 'var(--text-plum)',
-                  }}
+                  className="haven-input w-full pl-10 pr-3.5 py-2.5 text-sm"
                 />
               </div>
             </div>
@@ -224,28 +198,19 @@ export const AuthPage: React.FC = () => {
             <div>
               <label
                 htmlFor="auth-password"
-                className="block text-xs font-medium mb-1.5"
-                style={{ color: 'var(--text-muted)' }}
+                className="block text-xs font-medium mb-1.5 text-white/75"
               >
                 Password
               </label>
               <div className="relative">
-                <Lock
-                  className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2"
-                  style={{ color: 'var(--text-muted)' }}
-                />
+                <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-white/55" />
                 <input
                   id="auth-password"
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 6 characters"
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-sm outline-none focus:ring-2"
-                  style={{
-                    backgroundColor: 'var(--bg-cream)',
-                    borderColor: 'var(--border-delicate)',
-                    color: 'var(--text-plum)',
-                  }}
+                  className="haven-input w-full pl-10 pr-3.5 py-2.5 text-sm"
                 />
               </div>
             </div>
@@ -253,11 +218,7 @@ export const AuthPage: React.FC = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white transition-all cursor-pointer disabled:opacity-60"
-              style={{
-                background:
-                  'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
-              }}
+              className="haven-btn-mint w-full py-2.5 px-4 rounded-full text-sm cursor-pointer disabled:opacity-60"
             >
               {submitting
                 ? 'Please wait...'
@@ -267,10 +228,7 @@ export const AuthPage: React.FC = () => {
             </button>
           </form>
 
-          <p
-            className="mt-5 text-center text-xs"
-            style={{ color: 'var(--text-muted)' }}
-          >
+          <p className="mt-5 text-center text-xs text-white/70">
             {mode === 'signin' ? (
               <>
                 New to Your 2027?{' '}
@@ -281,7 +239,7 @@ export const AuthPage: React.FC = () => {
                     setError(null);
                   }}
                   className="font-semibold underline cursor-pointer"
-                  style={{ color: 'var(--accent-primary)' }}
+                  style={{ color: 'var(--haven-m2)' }}
                 >
                   Create an account
                 </button>
@@ -296,7 +254,7 @@ export const AuthPage: React.FC = () => {
                     setError(null);
                   }}
                   className="font-semibold underline cursor-pointer"
-                  style={{ color: 'var(--accent-primary)' }}
+                  style={{ color: 'var(--haven-m2)' }}
                 >
                   Sign in
                 </button>
@@ -305,10 +263,7 @@ export const AuthPage: React.FC = () => {
           </p>
         </div>
 
-        <p
-          className="mt-5 text-center text-[11px]"
-          style={{ color: 'var(--text-muted)' }}
-        >
+        <p className="mt-4 text-center text-[11px] text-white/65">
           Your habits and journal entries are private to your account.
         </p>
       </div>

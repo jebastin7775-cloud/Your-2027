@@ -20,7 +20,7 @@ import {
 
 interface DashboardPageProps {
   onOpenNewHabit: () => void;
-  onNavigateTab: (tab: 'habits' | 'monthly' | 'yearly' | 'journal') => void;
+  onNavigateTab: (tab: 'habits' | 'monthly' | 'yearly' | 'journal' | 'haven') => void;
 }
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({
@@ -75,40 +75,34 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
   if (loading) {
     return (
-      <div className="space-y-6">
-        <div className="planner-card p-6 animate-pulse h-36" />
+      <div className="space-y-4">
+        <div className="haven-card p-6 animate-pulse h-36" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="planner-card p-6 animate-pulse h-32" />
-          <div className="planner-card p-6 animate-pulse h-32" />
-          <div className="planner-card p-6 animate-pulse h-32" />
+          <div className="haven-card p-6 animate-pulse h-32" />
+          <div className="haven-card p-6 animate-pulse h-32" />
+          <div className="haven-card p-6 animate-pulse h-32" />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6">
-      {/* Greeting & Motivation Banner */}
-      <section className="planner-card p-6 sm:p-7 relative overflow-hidden">
+    <div className="space-y-5 text-white">
+      {/* Greeting & Daily Completion Ring */}
+      <section className="haven-card p-5 sm:p-6 relative overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <p
-              className="text-xs font-medium uppercase tracking-widest mb-1"
-              style={{ color: 'var(--accent-primary)' }}
+              className="text-xs font-semibold uppercase tracking-widest mb-1"
+              style={{ color: 'var(--haven-m2)' }}
             >
               {formatReadableDate(todayKey)}
             </p>
-            <h1
-              className="font-display text-3xl sm:text-4xl font-semibold"
-              style={{ color: 'var(--text-plum)' }}
-            >
+            <h1 className="text-2xl sm:text-3xl font-semibold text-white">
               Welcome back, {firstName}
             </h1>
-            <div className="mt-2.5 flex items-start gap-2">
-              <p
-                className="text-sm italic leading-relaxed"
-                style={{ color: 'var(--text-muted)' }}
-              >
+            <div className="mt-2 flex items-start gap-2">
+              <p className="text-sm italic leading-relaxed text-white/75">
                 “{MOTIVATIONAL_MESSAGES[quoteIndex]}”
               </p>
               <button
@@ -116,8 +110,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 onClick={cycleQuote}
                 aria-label="Next motivational message"
                 title="Show another message"
-                className="p-1 rounded-lg shrink-0 cursor-pointer hover:opacity-75 transition-opacity"
-                style={{ color: 'var(--accent-primary)' }}
+                className="p-1 rounded-lg shrink-0 cursor-pointer hover:bg-white/10 transition-colors"
+                style={{ color: 'var(--haven-m2)' }}
               >
                 <RefreshCw className="w-3.5 h-3.5" />
               </button>
@@ -135,14 +129,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         </div>
 
         {daily.total > 0 && daily.percentage === 100 && (
-          <div
-            className="mt-5 px-4 py-2.5 rounded-xl flex items-center gap-2 text-xs font-medium"
-            style={{
-              backgroundColor: 'var(--bg-blush)',
-              color: 'var(--text-plum)',
-            }}
-          >
-            <Sparkles className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-primary)' }} />
+          <div className="haven-mint-card mt-4 px-4 py-2.5 flex items-center gap-2 text-xs font-semibold">
+            <Sparkles className="w-4 h-4 shrink-0" />
             <span>
               Every habit for today is complete. Take a quiet moment to celebrate your consistency!
             </span>
@@ -152,50 +140,33 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
       {/* Key Metrics */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="planner-card planner-card-hover p-5">
-          <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-            Today’s Progress
-          </p>
-          <p
-            className="font-display text-3xl font-semibold mt-1"
-            style={{ color: 'var(--text-plum)' }}
-          >
+        <div className="haven-card p-5">
+          <p className="text-xs font-medium text-white/65">Today’s Progress</p>
+          <p className="text-3xl font-semibold mt-1 text-white">
             {daily.completed} / {daily.total}
           </p>
-          <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-xs mt-1 text-white/65">
             {daily.pendingHabits.length === 0 && daily.total > 0
               ? 'All done for today'
               : `${daily.pendingHabits.length} pending`}
           </p>
         </div>
 
-        <div className="planner-card planner-card-hover p-5">
+        <div className="haven-card p-5">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
-              Current Streak
-            </p>
-            <Flame
-              className="w-4 h-4"
-              style={{ color: 'var(--accent-secondary)' }}
-            />
+            <p className="text-xs font-medium text-white/65">Current Streak</p>
+            <Flame className="w-4 h-4" style={{ color: 'var(--haven-m1)' }} />
           </div>
-          <p
-            className="font-display text-3xl font-semibold mt-1"
-            style={{ color: 'var(--text-plum)' }}
-          >
+          <p className="text-3xl font-semibold mt-1 text-white">
             {streak} {streak === 1 ? 'day' : 'days'}
           </p>
-          <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
-            {streak >= 7
-              ? 'Beautiful momentum!'
-              : 'Show up gently each day'}
+          <p className="text-xs mt-1 text-white/65">
+            {streak >= 7 ? 'Beautiful momentum!' : 'Show up gently each day'}
           </p>
         </div>
 
-        <div className="planner-card planner-card-hover p-5">
-          <p className="text-xs font-medium mb-2" style={{ color: 'var(--text-muted)' }}>
-            Last 7 Days
-          </p>
+        <div className="haven-card p-5">
+          <p className="text-xs font-medium mb-2 text-white/65">Last 7 Days</p>
           <div className="flex items-end justify-between gap-1.5 h-14">
             {weekly.map((day) => (
               <div
@@ -207,17 +178,17 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   className="w-full rounded-full overflow-hidden flex items-end"
                   style={{
                     height: '36px',
-                    backgroundColor: 'var(--ring-track)',
+                    backgroundColor: 'rgba(40, 42, 38, 0.45)',
                   }}
                 >
                   <div
                     className="w-full rounded-full transition-all duration-500"
                     style={{
                       height: `${Math.max(day.percentage, day.completed > 0 ? 18 : 0)}%`,
-                      backgroundColor:
+                      background:
                         day.date === todayKey
-                          ? 'var(--accent-primary)'
-                          : 'var(--accent-secondary)',
+                          ? 'var(--haven-grad)'
+                          : 'rgba(126, 232, 208, 0.65)',
                     }}
                   />
                 </div>
@@ -226,8 +197,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   style={{
                     color:
                       day.date === todayKey
-                        ? 'var(--text-plum)'
-                        : 'var(--text-muted)',
+                        ? '#ffffff'
+                        : 'rgba(255,255,255,0.6)',
                     fontWeight: day.date === todayKey ? 700 : 400,
                   }}
                 >
@@ -239,65 +210,47 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         </div>
       </section>
 
-      {/* Onboarding Empty State OR Today's Quick Check-in */}
+      {/* Onboarding Empty State OR Today's Daily Routine & Hobbies Check-in */}
       {habits.length === 0 ? (
-        <section className="planner-card p-7 text-center space-y-4">
+        <section className="haven-card p-7 text-center space-y-4">
           <div
             className="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center"
-            style={{ backgroundColor: 'var(--bg-lavender)' }}
+            style={{ background: 'var(--haven-grad)', color: '#142a26' }}
           >
-            <Wand2 className="w-6 h-6" style={{ color: 'var(--accent-primary)' }} />
+            <Wand2 className="w-6 h-6" />
           </div>
-          <h2
-            className="font-display text-2xl font-semibold"
-            style={{ color: 'var(--text-plum)' }}
-          >
+          <h2 className="text-2xl font-semibold text-white">
             Begin your 2027 rhythm
           </h2>
-          <p
-            className="text-sm max-w-md mx-auto leading-relaxed"
-            style={{ color: 'var(--text-muted)' }}
-          >
-            Start with a blank slate and add your own habits, or load our
-            optional 15-habit starter template and customize it anytime.
+          <p className="text-sm max-w-md mx-auto leading-relaxed text-white/75">
+            Start with a blank slate and add your own hobbies and daily routine,
+            or load our 15-habit starter template and customize it anytime.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <button
               type="button"
               onClick={() => void loadStarterTemplate()}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-semibold text-white cursor-pointer"
-              style={{
-                background:
-                  'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
-              }}
+              className="haven-btn-mint w-full sm:w-auto px-5 py-2.5 rounded-full text-sm cursor-pointer"
             >
               Load 15-Habit Starter Template
             </button>
             <button
               type="button"
               onClick={onOpenNewHabit}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium border cursor-pointer"
-              style={{
-                borderColor: 'var(--border-delicate)',
-                color: 'var(--text-plum)',
-                backgroundColor: 'var(--bg-surface)',
-              }}
+              className="w-full sm:w-auto px-5 py-2.5 rounded-full text-sm font-semibold border border-white/25 bg-white/10 hover:bg-white/20 text-white cursor-pointer"
             >
               Create Custom Habit
             </button>
           </div>
         </section>
       ) : (
-        <section className="planner-card p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <section className="haven-card p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <h2
-                className="font-display text-2xl font-semibold"
-                style={{ color: 'var(--text-plum)' }}
-              >
-                Today’s Check-in
+              <h2 className="text-xl font-semibold text-white">
+                Today’s Routine &amp; Hobbies
               </h2>
-              <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+              <p className="text-xs text-white/65">
                 Tap a habit to mark it complete
               </p>
             </div>
@@ -305,20 +258,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateTab('journal')}
-                className="px-3.5 py-2 rounded-xl text-xs font-medium border cursor-pointer"
-                style={{
-                  borderColor: 'var(--border-delicate)',
-                  color: 'var(--text-plum)',
-                  backgroundColor: 'var(--bg-blush)',
-                }}
+                className="px-3.5 py-2 rounded-full text-xs font-medium border border-white/20 bg-white/10 hover:bg-white/20 text-white cursor-pointer"
               >
                 Write in Journal
               </button>
               <button
                 type="button"
                 onClick={onOpenNewHabit}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white cursor-pointer"
-                style={{ backgroundColor: 'var(--accent-primary)' }}
+                className="haven-btn-mint inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add Habit
@@ -327,11 +274,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           </div>
 
           {daily.total === 0 ? (
-            <p className="text-sm py-6 text-center" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-sm py-6 text-center text-white/65">
               No habits are scheduled for today. Visit Habits to adjust schedules.
             </p>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {[...daily.pendingHabits, ...daily.completedHabits].map((habit) => {
                 const done = completedSet.has(habit.id);
                 const celebrating = celebratingId === habit.id;
@@ -340,28 +287,25 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     key={habit.id}
                     type="button"
                     onClick={() => void handleToggle(habit.id)}
-                    className="relative flex items-center justify-between gap-3 p-4 rounded-2xl border text-left transition-all cursor-pointer active:scale-[0.99]"
-                    style={{
-                      backgroundColor: done
-                        ? 'var(--bg-lavender)'
-                        : 'var(--bg-cream)',
-                      borderColor: done
-                        ? 'var(--accent-primary)'
-                        : 'var(--border-delicate)',
-                    }}
+                    className={`relative flex items-center justify-between gap-3 p-4 rounded-[20px] border text-left transition-all cursor-pointer active:scale-[0.99] ${
+                      done ? 'haven-mint-card' : 'haven-card'
+                    }`}
                   >
                     <div className="min-w-0">
                       <p
                         className={`text-sm font-semibold truncate ${
-                          done ? 'line-through opacity-75' : ''
+                          done ? 'line-through opacity-80' : ''
                         }`}
-                        style={{ color: 'var(--text-plum)' }}
                       >
                         {habit.name}
                       </p>
                       <p
                         className="text-xs mt-0.5"
-                        style={{ color: 'var(--text-muted)' }}
+                        style={{
+                          color: done
+                            ? 'rgba(20, 42, 38, 0.78)'
+                            : 'rgba(255, 255, 255, 0.65)',
+                        }}
                       >
                         {habit.target} · {habit.category}
                       </p>
@@ -372,12 +316,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       }`}
                       style={{
                         backgroundColor: done
-                          ? 'var(--accent-primary)'
-                          : 'var(--bg-surface)',
+                          ? '#142a26'
+                          : 'rgba(255,255,255,0.1)',
                         borderColor: done
-                          ? 'var(--accent-primary)'
-                          : 'var(--border-delicate)',
-                        color: '#FFFFFF',
+                          ? '#142a26'
+                          : 'rgba(255,255,255,0.25)',
+                        color: '#ffffff',
                       }}
                     >
                       {done && <Check className="w-4 h-4" strokeWidth={2.5} />}
@@ -388,7 +332,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                         aria-hidden="true"
                         className="animate-petal-burst absolute right-4 top-2 text-sm pointer-events-none"
                       >
-                        🌸
+                        ✨
                       </span>
                     )}
                   </button>

@@ -50,17 +50,14 @@ export const HabitsPage: React.FC<HabitsPageProps> = ({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 text-white">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1
-            className="font-display text-3xl font-semibold"
-            style={{ color: 'var(--text-plum)' }}
-          >
-            Your Habits
+          <h1 className="text-2xl sm:text-3xl font-semibold text-white">
+            Daily Routine &amp; Hobbies
           </h1>
-          <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-sm text-white/65">
             Customize your routines, targets, and past check-ins.
           </p>
         </div>
@@ -70,12 +67,7 @@ export const HabitsPage: React.FC<HabitsPageProps> = ({
             <button
               type="button"
               onClick={() => void loadStarterTemplate()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium border cursor-pointer"
-              style={{
-                borderColor: 'var(--border-delicate)',
-                backgroundColor: 'var(--bg-blush)',
-                color: 'var(--text-plum)',
-              }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium border border-white/20 bg-white/10 hover:bg-white/20 text-white cursor-pointer"
             >
               <Wand2 className="w-3.5 h-3.5" />
               Load 15-Habit Template
@@ -84,11 +76,7 @@ export const HabitsPage: React.FC<HabitsPageProps> = ({
           <button
             type="button"
             onClick={onOpenNewHabit}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-white cursor-pointer"
-            style={{
-              background:
-                'linear-gradient(135deg, var(--accent-primary), var(--accent-secondary))',
-            }}
+            className="haven-btn-mint inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Add Habit
@@ -97,13 +85,12 @@ export const HabitsPage: React.FC<HabitsPageProps> = ({
       </div>
 
       {/* Date Correction & Category Filter Bar */}
-      <div className="planner-card p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="haven-card p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
-          <Calendar className="w-4 h-4 shrink-0" style={{ color: 'var(--accent-primary)' }} />
+          <Calendar className="w-4 h-4 shrink-0" style={{ color: 'var(--haven-m2)' }} />
           <label
             htmlFor="checkin-date-picker"
-            className="text-xs font-medium"
-            style={{ color: 'var(--text-muted)' }}
+            className="text-xs font-medium text-white/75"
           >
             Check-in Date:
           </label>
@@ -112,14 +99,9 @@ export const HabitsPage: React.FC<HabitsPageProps> = ({
             type="date"
             value={selectedDate}
             onChange={(e) => e.target.value && setSelectedDate(e.target.value)}
-            className="px-3 py-1.5 rounded-xl border text-xs font-medium outline-none"
-            style={{
-              backgroundColor: 'var(--bg-cream)',
-              borderColor: 'var(--border-delicate)',
-              color: 'var(--text-plum)',
-            }}
+            className="haven-input px-3 py-1.5 text-xs font-medium"
           />
-          <span className="hidden sm:inline text-xs" style={{ color: 'var(--text-muted)' }}>
+          <span className="hidden sm:inline text-xs text-white/65">
             {formatReadableDate(selectedDate)}
           </span>
         </div>
@@ -132,15 +114,13 @@ export const HabitsPage: React.FC<HabitsPageProps> = ({
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className="px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer"
                 style={{
-                  backgroundColor: active
-                    ? 'var(--accent-primary)'
-                    : 'var(--bg-cream)',
-                  color: active ? '#FFFFFF' : 'var(--text-muted)',
+                  background: active ? 'var(--haven-grad)' : 'rgba(255,255,255,0.08)',
+                  color: active ? '#142a26' : 'rgba(255,255,255,0.8)',
                   borderColor: active
-                    ? 'var(--accent-primary)'
-                    : 'var(--border-delicate)',
+                    ? 'rgba(255,255,255,0.45)'
+                    : 'rgba(255,255,255,0.16)',
                 }}
               >
                 {cat}
@@ -152,10 +132,10 @@ export const HabitsPage: React.FC<HabitsPageProps> = ({
 
       {/* Habit List */}
       {filteredHabits.length === 0 ? (
-        <div className="planner-card p-10 text-center">
-          <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+        <div className="haven-card p-10 text-center">
+          <p className="text-sm text-white/70">
             {habits.length === 0
-              ? 'No habits yet. Add your first habit or load the optional starter template.'
+              ? 'No habits yet. Add your first habit or load the optional 15-habit starter template.'
               : 'No habits in this category.'}
           </p>
         </div>
@@ -168,7 +148,7 @@ export const HabitsPage: React.FC<HabitsPageProps> = ({
             return (
               <div
                 key={habit.id}
-                className="planner-card p-4 flex items-center justify-between gap-4"
+                className="haven-card p-4 flex items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <button
@@ -180,40 +160,24 @@ export const HabitsPage: React.FC<HabitsPageProps> = ({
                       done ? 'animate-check-pop' : ''
                     }`}
                     style={{
-                      backgroundColor: done
-                        ? 'var(--accent-primary)'
-                        : 'var(--bg-cream)',
-                      borderColor: done
-                        ? 'var(--accent-primary)'
-                        : 'var(--border-delicate)',
-                      color: '#FFFFFF',
+                      background: done ? 'var(--haven-grad)' : 'rgba(255,255,255,0.1)',
+                      borderColor: done ? 'transparent' : 'rgba(255,255,255,0.25)',
+                      color: '#142a26',
                     }}
                   >
-                    {done && <Check className="w-4 h-4" strokeWidth={2.5} />}
+                    {done && <Check className="w-4 h-4" strokeWidth={2.8} />}
                   </button>
 
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p
-                        className="text-sm font-semibold truncate"
-                        style={{ color: 'var(--text-plum)' }}
-                      >
+                      <p className="text-sm font-semibold truncate text-white">
                         {habit.name}
                       </p>
-                      <span
-                        className="text-[11px] px-2 py-0.5 rounded-full"
-                        style={{
-                          backgroundColor: 'var(--bg-lavender)',
-                          color: 'var(--text-plum)',
-                        }}
-                      >
+                      <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/12 text-white/85">
                         {habit.category}
                       </span>
                     </div>
-                    <p
-                      className="text-xs mt-0.5"
-                      style={{ color: 'var(--text-muted)' }}
-                    >
+                    <p className="text-xs mt-0.5 text-white/65">
                       Target: {habit.target} · Schedule: {habit.frequency}
                       {!scheduled && ' (Not scheduled on this date)'}
                     </p>
@@ -225,11 +189,7 @@ export const HabitsPage: React.FC<HabitsPageProps> = ({
                     type="button"
                     onClick={() => onEditHabit(habit)}
                     aria-label={`Edit ${habit.name}`}
-                    className="p-2 rounded-xl border cursor-pointer hover:opacity-80"
-                    style={{
-                      borderColor: 'var(--border-delicate)',
-                      color: 'var(--text-muted)',
-                    }}
+                    className="p-2 rounded-full border border-white/18 bg-white/8 hover:bg-white/18 text-white/85 cursor-pointer"
                   >
                     <Edit2 className="w-4 h-4" />
                   </button>
@@ -238,8 +198,7 @@ export const HabitsPage: React.FC<HabitsPageProps> = ({
                     <button
                       type="button"
                       onClick={() => void handleDelete(habit.id)}
-                      className="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-white cursor-pointer"
-                      style={{ backgroundColor: 'var(--accent-secondary)' }}
+                      className="px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-500/80 text-white cursor-pointer"
                     >
                       Confirm
                     </button>
@@ -248,11 +207,7 @@ export const HabitsPage: React.FC<HabitsPageProps> = ({
                       type="button"
                       onClick={() => setConfirmDeleteId(habit.id)}
                       aria-label={`Delete ${habit.name}`}
-                      className="p-2 rounded-xl border cursor-pointer hover:opacity-80"
-                      style={{
-                        borderColor: 'var(--border-delicate)',
-                        color: 'var(--text-muted)',
-                      }}
+                      className="p-2 rounded-full border border-white/18 bg-white/8 hover:bg-white/18 text-white/85 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

@@ -32,29 +32,21 @@ export const SettingsPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 text-white">
       <div>
-        <h1
-          className="font-display text-3xl font-semibold"
-          style={{ color: 'var(--text-plum)' }}
-        >
+        <h1 className="text-2xl sm:text-3xl font-semibold text-white">
           Themes &amp; Preferences
         </h1>
-        <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+        <p className="text-sm text-white/65">
           Personalize your colour palette and gentle daily reminders.
         </p>
       </div>
 
       {/* Theme Selector */}
-      <section className="planner-card p-6 space-y-4">
+      <section className="haven-card p-5 sm:p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <Palette className="w-5 h-5" style={{ color: 'var(--accent-primary)' }} />
-          <h2
-            className="font-display text-2xl font-semibold"
-            style={{ color: 'var(--text-plum)' }}
-          >
-            Colour Palette
-          </h2>
+          <Palette className="w-5 h-5" style={{ color: 'var(--haven-m2)' }} />
+          <h2 className="text-xl font-semibold text-white">Colour Palette</h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -65,48 +57,28 @@ export const SettingsPage: React.FC = () => {
                 key={palette.id}
                 type="button"
                 onClick={() => void handleSelectTheme(palette.id)}
-                className="p-4 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3"
-                style={{
-                  backgroundColor: active
-                    ? 'var(--bg-lavender)'
-                    : 'var(--bg-cream)',
-                  borderColor: active
-                    ? 'var(--accent-primary)'
-                    : 'var(--border-delicate)',
-                }}
+                className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                  active ? 'haven-mint-card' : 'haven-card'
+                }`}
               >
                 <div>
-                  <p
-                    className="text-sm font-semibold"
-                    style={{ color: 'var(--text-plum)' }}
-                  >
-                    {palette.name}
-                  </p>
-                  <p
-                    className="text-xs mt-0.5"
-                    style={{ color: 'var(--text-muted)' }}
-                  >
+                  <p className="text-sm font-semibold">{palette.name}</p>
+                  <p className="text-xs mt-0.5 opacity-80">
                     {palette.description}
                   </p>
                   <div className="flex items-center gap-1.5 mt-3">
                     {palette.swatches.map((hex) => (
                       <span
                         key={hex}
-                        className="w-5 h-5 rounded-full border"
-                        style={{
-                          backgroundColor: hex,
-                          borderColor: 'var(--border-delicate)',
-                        }}
+                        className="w-5 h-5 rounded-full border border-white/30"
+                        style={{ backgroundColor: hex }}
                       />
                     ))}
                   </div>
                 </div>
 
                 {active && (
-                  <span
-                    className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-white"
-                    style={{ backgroundColor: 'var(--accent-primary)' }}
-                  >
+                  <span className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-[#142a26] text-white">
                     <Check className="w-4 h-4" />
                   </span>
                 )}
@@ -117,23 +89,20 @@ export const SettingsPage: React.FC = () => {
       </section>
 
       {/* Optional Reminders */}
-      <section className="planner-card p-6 space-y-4">
+      <section className="haven-card p-5 sm:p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <Bell className="w-5 h-5" style={{ color: 'var(--accent-primary)' }} />
-          <h2
-            className="font-display text-2xl font-semibold"
-            style={{ color: 'var(--text-plum)' }}
-          >
+          <Bell className="w-5 h-5" style={{ color: 'var(--haven-m2)' }} />
+          <h2 className="text-xl font-semibold text-white">
             Optional Check-in Reminder
           </h2>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-medium" style={{ color: 'var(--text-plum)' }}>
+            <p className="text-sm font-medium text-white">
               Daily gentle reminder
             </p>
-            <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs text-white/65">
               A calm nudge to log your habits—no noisy pop-ups.
             </p>
           </div>
@@ -146,24 +115,16 @@ export const SettingsPage: React.FC = () => {
               onChange={(e) =>
                 void updateSettings({ reminderTime: e.target.value })
               }
-              className="px-3 py-1.5 rounded-xl border text-xs outline-none"
-              style={{
-                backgroundColor: 'var(--bg-cream)',
-                borderColor: 'var(--border-delicate)',
-                color: 'var(--text-plum)',
-              }}
+              className="haven-input px-3 py-1.5 text-xs"
             />
             <button
               type="button"
               onClick={() => void handleToggleReminders()}
-              className="px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
-              style={{
-                backgroundColor: settings.remindersEnabled
-                  ? 'var(--accent-primary)'
-                  : 'var(--bg-cream)',
-                color: settings.remindersEnabled ? '#FFFFFF' : 'var(--text-plum)',
-                border: '1px solid var(--border-delicate)',
-              }}
+              className={`px-4 py-2 rounded-full text-xs font-semibold cursor-pointer ${
+                settings.remindersEnabled
+                  ? 'haven-btn-mint'
+                  : 'border border-white/20 bg-white/10 text-white'
+              }`}
             >
               {settings.remindersEnabled ? 'Enabled' : 'Enable'}
             </button>
@@ -171,7 +132,7 @@ export const SettingsPage: React.FC = () => {
         </div>
 
         {reminderStatus && (
-          <p className="text-xs" style={{ color: 'var(--accent-primary)' }}>
+          <p className="text-xs" style={{ color: 'var(--haven-m2)' }}>
             {reminderStatus}
           </p>
         )}
