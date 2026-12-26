@@ -35,18 +35,18 @@ export const MonthlyProgressPage: React.FC = () => {
 
   const getHeatStyle = (pct: number, total: number): React.CSSProperties => {
     if (total === 0 || pct === 0) {
-      return { backgroundColor: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.75)' };
+      return { backgroundColor: 'rgba(255,255,255,0.55)', color: '#7c6367' };
     }
     if (pct < 35) {
-      return { backgroundColor: 'rgba(227, 251, 176, 0.25)', color: '#ffffff' };
+      return { backgroundColor: '#f8e4e6', color: '#3d2b2e' };
     }
     if (pct < 70) {
-      return { backgroundColor: 'rgba(142, 240, 214, 0.45)', color: '#ffffff' };
+      return { backgroundColor: '#edd3d7', color: '#3d2b2e' };
     }
     if (pct < 100) {
-      return { backgroundColor: 'rgba(60, 196, 180, 0.72)', color: '#ffffff' };
+      return { backgroundColor: '#d4969e', color: '#ffffff' };
     }
-    return { background: 'var(--haven-grad)', color: '#142a26' };
+    return { backgroundColor: '#b5727b', color: '#ffffff' };
   };
 
   const handleSaveReflection = async (e: React.FormEvent) => {
@@ -57,13 +57,13 @@ export const MonthlyProgressPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5 text-white">
+    <div className="space-y-5 text-[#3d2b2e]">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold text-white">
+          <h1 className="font-display text-3xl font-semibold text-[#3d2b2e]">
             Monthly Progress
           </h1>
-          <p className="text-sm text-white/65">
+          <p className="text-sm text-[#7c6367]">
             {stats.monthName} {year} overview calculated from your check-ins
           </p>
         </div>
@@ -86,54 +86,54 @@ export const MonthlyProgressPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="haven-card p-5 flex items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-medium text-white/65">Monthly Completion</p>
-            <p className="text-2xl font-semibold mt-1 text-white">
+            <p className="text-xs font-medium text-[#7c6367]">Monthly Completion</p>
+            <p className="font-display text-3xl font-semibold mt-1 text-[#3d2b2e]">
               {stats.totalCheckIns} / {stats.possibleCheckIns}
             </p>
-            <p className="text-xs mt-1 text-white/65">total check-ins</p>
+            <p className="text-xs mt-1 text-[#7c6367]">total check-ins</p>
           </div>
           <ProgressRing percentage={stats.percentage} size={86} strokeWidth={8} />
         </div>
 
         <div className="haven-card p-5">
           <div className="flex items-center gap-2 mb-1">
-            <Crown className="w-4 h-4" style={{ color: 'var(--haven-m1)' }} />
-            <p className="text-xs font-medium text-white/65">Most Consistent Habit</p>
+            <Crown className="w-4 h-4 text-[#b5727b]" />
+            <p className="text-xs font-medium text-[#7c6367]">Most Consistent Habit</p>
           </div>
           {stats.mostConsistentHabit ? (
             <>
-              <p className="text-xl font-semibold truncate text-white mt-1">
+              <p className="font-display text-2xl font-semibold truncate text-[#3d2b2e] mt-1">
                 {stats.mostConsistentHabit.habit.name}
               </p>
-              <p className="text-xs mt-1 text-white/65">
+              <p className="text-xs mt-1 text-[#7c6367]">
                 {stats.mostConsistentHabit.completedDays} of{' '}
                 {stats.mostConsistentHabit.scheduledDays} scheduled days (
                 {stats.mostConsistentHabit.percentage}%)
               </p>
             </>
           ) : (
-            <p className="text-sm mt-2 text-white/65">
+            <p className="text-sm mt-2 text-[#7c6367]">
               Log check-ins this month to reveal your top habit.
             </p>
           )}
         </div>
 
         <div className="haven-card p-5">
-          <p className="text-xs font-medium mb-2.5 text-white/65">Weekly Breakdown</p>
+          <p className="text-xs font-medium mb-2.5 text-[#7c6367]">Weekly Breakdown</p>
           <div className="space-y-2">
             {stats.weeklyBreakdown.map((w) => (
               <div key={w.weekLabel} className="flex items-center gap-2 text-xs">
-                <span className="w-14 shrink-0 text-white/65">{w.weekLabel}</span>
-                <div className="flex-1 h-2 rounded-full overflow-hidden bg-white/12">
+                <span className="w-14 shrink-0 text-[#7c6367]">{w.weekLabel}</span>
+                <div className="flex-1 h-2 rounded-full overflow-hidden bg-[#f6e6e8]">
                   <div
                     className="h-full rounded-full transition-all duration-500"
                     style={{
                       width: `${w.percentage}%`,
-                      background: 'var(--haven-grad)',
+                      background: 'linear-gradient(90deg, #d4969e, #b5727b)',
                     }}
                   />
                 </div>
-                <span className="w-9 text-right font-semibold text-white">
+                <span className="w-9 text-right font-semibold text-[#3d2b2e]">
                   {w.percentage}%
                 </span>
               </div>
@@ -145,19 +145,21 @@ export const MonthlyProgressPage: React.FC = () => {
       {/* Calendar Heatmap */}
       <section className="haven-card p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <h2 className="text-xl font-semibold text-white">Calendar Heatmap</h2>
-          <div className="flex items-center gap-1.5 text-[11px] text-white/65">
+          <h2 className="font-display text-2xl font-semibold text-[#3d2b2e]">
+            Calendar Heatmap
+          </h2>
+          <div className="flex items-center gap-1.5 text-[11px] text-[#7c6367]">
             <span>Less</span>
-            <span className="w-3 h-3 rounded-sm bg-white/10" />
-            <span className="w-3 h-3 rounded-sm bg-[#e3fbb0]/30" />
-            <span className="w-3 h-3 rounded-sm bg-[#8ef0d6]/50" />
-            <span className="w-3 h-3 rounded-sm bg-[#3cc4b4]/75" />
-            <span className="w-3 h-3 rounded-sm" style={{ background: 'var(--haven-grad)' }} />
+            <span className="w-3 h-3 rounded-sm bg-white/70 border border-[#c88d94]/25" />
+            <span className="w-3 h-3 rounded-sm bg-[#f8e4e6]" />
+            <span className="w-3 h-3 rounded-sm bg-[#edd3d7]" />
+            <span className="w-3 h-3 rounded-sm bg-[#d4969e]" />
+            <span className="w-3 h-3 rounded-sm bg-[#b5727b]" />
             <span>More</span>
           </div>
         </div>
 
-        <div className="grid grid-cols-7 gap-2 text-center text-[11px] mb-2 text-white/65">
+        <div className="grid grid-cols-7 gap-2 text-center text-[11px] mb-2 text-[#7c6367]">
           {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
             <div key={d}>{d}</div>
           ))}
@@ -171,7 +173,7 @@ export const MonthlyProgressPage: React.FC = () => {
             <div
               key={day.date}
               title={`${day.date}: ${day.completed}/${day.total} (${day.percentage}%)`}
-              className="aspect-square rounded-xl flex flex-col items-center justify-center text-xs font-semibold border border-white/14 transition-transform hover:scale-105"
+              className="aspect-square rounded-xl flex flex-col items-center justify-center text-xs font-semibold border border-[#c88d94]/25 transition-transform hover:scale-105"
               style={getHeatStyle(day.percentage, day.total)}
             >
               <span>{day.dayNumber}</span>
@@ -186,11 +188,11 @@ export const MonthlyProgressPage: React.FC = () => {
       {/* Habit-wise stats & Achievements */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <section className="haven-card p-5 sm:p-6">
-          <h2 className="text-xl font-semibold mb-4 text-white">
+          <h2 className="font-display text-2xl font-semibold mb-4 text-[#3d2b2e]">
             Habit-wise Consistency
           </h2>
           {stats.habitStats.length === 0 ? (
-            <p className="text-sm text-white/65">
+            <p className="text-sm text-[#7c6367]">
               Add habits to see per-habit monthly progress.
             </p>
           ) : (
@@ -198,19 +200,19 @@ export const MonthlyProgressPage: React.FC = () => {
               {stats.habitStats.map((item) => (
                 <div key={item.habit.id}>
                   <div className="flex items-center justify-between text-xs mb-1">
-                    <span className="font-medium truncate pr-2 text-white">
+                    <span className="font-medium truncate pr-2 text-[#3d2b2e]">
                       {item.habit.name}
                     </span>
-                    <span className="text-white/65">
+                    <span className="text-[#7c6367]">
                       {item.completedDays}/{item.scheduledDays} ({item.percentage}%)
                     </span>
                   </div>
-                  <div className="h-2 rounded-full overflow-hidden bg-white/12">
+                  <div className="h-2 rounded-full overflow-hidden bg-[#f6e6e8]">
                     <div
                       className="h-full rounded-full transition-all duration-500"
                       style={{
                         width: `${item.percentage}%`,
-                        background: 'var(--haven-grad)',
+                        background: 'linear-gradient(90deg, #d4969e, #b5727b)',
                       }}
                     />
                   </div>
@@ -223,8 +225,8 @@ export const MonthlyProgressPage: React.FC = () => {
         <div className="space-y-5">
           <section className="haven-card p-5 sm:p-6">
             <div className="flex items-center gap-2 mb-4">
-              <Award className="w-5 h-5" style={{ color: 'var(--haven-m2)' }} />
-              <h2 className="text-xl font-semibold text-white">
+              <Award className="w-5 h-5 text-[#b5727b]" />
+              <h2 className="font-display text-2xl font-semibold text-[#3d2b2e]">
                 Monthly Achievements
               </h2>
             </div>
@@ -235,13 +237,13 @@ export const MonthlyProgressPage: React.FC = () => {
                   className={`p-3.5 rounded-2xl border flex items-start gap-2.5 ${
                     badge.unlocked
                       ? 'haven-mint-card'
-                      : 'bg-white/6 border-white/14 opacity-65'
+                      : 'bg-white/55 border-[#c88d94]/25 opacity-65'
                   }`}
                 >
-                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#b5727b]" />
                   <div>
-                    <p className="text-xs font-semibold">{badge.title}</p>
-                    <p className="text-[11px] mt-0.5 opacity-80">
+                    <p className="text-xs font-semibold text-[#3d2b2e]">{badge.title}</p>
+                    <p className="text-[11px] mt-0.5 text-[#7c6367]">
                       {badge.description}
                     </p>
                   </div>
@@ -251,14 +253,14 @@ export const MonthlyProgressPage: React.FC = () => {
           </section>
 
           <section className="haven-card p-5 sm:p-6">
-            <h2 className="text-xl font-semibold mb-3 text-white">
+            <h2 className="font-display text-2xl font-semibold mb-3 text-[#3d2b2e]">
               Monthly Reflection
             </h2>
             <form onSubmit={(e) => void handleSaveReflection(e)} className="space-y-3">
               <div>
                 <label
                   htmlFor="month-highlight"
-                  className="block text-xs font-medium mb-1 text-white/75"
+                  className="block text-xs font-medium mb-1 text-[#7c6367]"
                 >
                   Highlight of {stats.monthName}
                 </label>
@@ -274,7 +276,7 @@ export const MonthlyProgressPage: React.FC = () => {
               <div>
                 <label
                   htmlFor="month-reflection"
-                  className="block text-xs font-medium mb-1 text-white/75"
+                  className="block text-xs font-medium mb-1 text-[#7c6367]"
                 >
                   Lessons &amp; Notes
                 </label>
@@ -288,7 +290,7 @@ export const MonthlyProgressPage: React.FC = () => {
                 />
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-xs" style={{ color: 'var(--haven-m2)' }}>
+                <span className="text-xs text-[#b5727b]">
                   {savedNotice ? 'Reflection saved ♡' : ''}
                 </span>
                 <button

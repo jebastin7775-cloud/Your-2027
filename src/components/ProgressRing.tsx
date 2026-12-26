@@ -32,9 +32,9 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
       <svg width={size} height={size} className="-rotate-90">
         <defs>
           <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#e3fbb0" />
-            <stop offset="50%" stopColor="#8ef0d6" />
-            <stop offset="100%" stopColor="#3cc4b4" />
+            <stop offset="0%" stopColor="#e8b8be" />
+            <stop offset="50%" stopColor="#d4969e" />
+            <stop offset="100%" stopColor="#b5727b" />
           </linearGradient>
         </defs>
         <circle
@@ -43,7 +43,7 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
           r={radius}
           fill="transparent"
           strokeWidth={strokeWidth}
-          stroke="rgba(40, 42, 38, 0.45)"
+          stroke="rgba(200, 141, 148, 0.22)"
         />
         <circle
           cx={size / 2}
@@ -61,7 +61,7 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-xl sm:text-2xl font-semibold text-white">
+        <span className="font-display text-2xl font-semibold text-[#3d2b2e]">
           {clamped}%
         </span>
       </div>

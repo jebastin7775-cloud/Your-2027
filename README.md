@@ -17,7 +17,9 @@
 - **Monthly Progress**: Monthly completion percentage, calendar heatmap, habit-wise consistency bars, most consistent habit highlight, weekly breakdown, achievements, and persistent monthly reflections.
 - **2027 Yearly Overview**: Overall yearly completion, total check-ins, 12-month performance comparison, 365-day growth mosaic, habit consistency ranking, longest streak, milestones, and a Year-End Reflection keepsake that unlocks on **December 31, 2027**.
 - **Private Personal Journal**: Daily mood selector, 5 guided reflection prompts, free-form notes, and a revisitable entry history private to each account.
-- **Configurable Themes & Accessibility**: 4 curated colour palettes (*Blush & Lavender*, *Sage & Cream*, *Rosewater*, *Dusk Plum*), mobile-first responsive navigation, and full `prefers-reduced-motion` support.
+- **Pinterest Morning Aesthetic**: Full-bleed morning window photography (`public/bg-morning.jpg`) layered with translucent ivory, blush pink, and champagne-beige overlays, soft windowpane shadows, sheer curtain edges, and delicate corner botanicals (`MorningBackdrop`).
+- **Haven Spatial Experience**: Interactive room lighting controls (brightness and lights toggle), ambient soundscapes, and spatial frosted-glass cards (`HavenPage` + `src/styles/haven.css`).
+- **Configurable Themes & Accessibility**: 4 curated colour palettes (*Blush & Lavender*, *Sage & Cream*, *Rosewater*, *Dusk Plum*), responsive pill navigation and quick-rail layout, and full `prefers-reduced-motion` support.
 
 ---
 
@@ -32,13 +34,14 @@ flowchart TD
   B --> D["AuthProvider (Firebase Auth or LocalAuth)"]
   B --> E["DataProvider (User State & Optimistic Updates)"]
   D -->|"user == null"| F["AuthPage (Sign In / Sign Up)"]
-  D -->|"user != null"| G["Layout (Sidebar / Mobile Bottom Nav)"]
+  D -->|"user != null"| G["Layout (MorningBackdrop + Pill Nav / Quick Rail)"]
   G --> H1["DashboardPage"]
   G --> H2["HabitsPage + HabitModal"]
   G --> H3["MonthlyProgressPage"]
   G --> H4["YearlyOverviewPage"]
   G --> H5["JournalPage"]
-  G --> H6["SettingsPage"]
+  G --> H6["HavenPage"]
+  G --> H7["SettingsPage"]
   E <--> I{"isFirebaseConfigured?"}
   I -->|"Yes"| J["FirestoreRepository (users/{uid}/...)"]
   I -->|"No"| K["LocalStorageRepository (your2027:{uid}:...)"]
@@ -67,12 +70,16 @@ flowchart TD
 ### 4. Project Structure
 
 ```text
+public/
+└── bg-morning.jpg    # Full-page Pinterest Morning Aesthetic background photo
+
 src/
-├── components/       # Reusable UI (Layout, Logo, ProgressRing, HabitModal, BotanicalAccents)
+├── components/       # Reusable UI (Layout, MorningBackdrop, Logo, ProgressRing, HabitModal, BotanicalAccents)
 ├── constants/        # Starter habit template, prompts, motivational quotes, theme palettes
 ├── contexts/         # AuthContext, DataContext, ThemeContext
-├── pages/            # DashboardPage, HabitsPage, MonthlyProgressPage, YearlyOverviewPage, JournalPage, SettingsPage, AuthPage
+├── pages/            # DashboardPage, HabitsPage, MonthlyProgressPage, YearlyOverviewPage, JournalPage, HavenPage, SettingsPage, AuthPage
 ├── services/         # firebase.ts, repository.ts (Firestore + LocalStorage), localAuth.ts
+├── styles/           # haven.css (Pinterest Morning Aesthetic & frosted-glass styles)
 ├── test/             # Vitest unit & integration tests
 ├── types/            # Shared TypeScript interfaces
 └── utils/            # Date helpers, progress/streak calculations, input validation

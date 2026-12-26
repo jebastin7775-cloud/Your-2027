@@ -32,12 +32,12 @@ export const SettingsPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5 text-white">
+    <div className="space-y-5 text-[#3d2b2e]">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-semibold text-white">
+        <h1 className="font-display text-3xl font-semibold text-[#3d2b2e]">
           Themes &amp; Preferences
         </h1>
-        <p className="text-sm text-white/65">
+        <p className="text-sm text-[#7c6367]">
           Personalize your colour palette and gentle daily reminders.
         </p>
       </div>
@@ -45,8 +45,10 @@ export const SettingsPage: React.FC = () => {
       {/* Theme Selector */}
       <section className="haven-card p-5 sm:p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <Palette className="w-5 h-5" style={{ color: 'var(--haven-m2)' }} />
-          <h2 className="text-xl font-semibold text-white">Colour Palette</h2>
+          <Palette className="w-5 h-5 text-[#b5727b]" />
+          <h2 className="font-display text-2xl font-semibold text-[#3d2b2e]">
+            Colour Palette
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -62,15 +64,17 @@ export const SettingsPage: React.FC = () => {
                 }`}
               >
                 <div>
-                  <p className="text-sm font-semibold">{palette.name}</p>
-                  <p className="text-xs mt-0.5 opacity-80">
+                  <p className="text-sm font-semibold text-[#3d2b2e]">
+                    {palette.name}
+                  </p>
+                  <p className="text-xs mt-0.5 text-[#7c6367]">
                     {palette.description}
                   </p>
                   <div className="flex items-center gap-1.5 mt-3">
                     {palette.swatches.map((hex) => (
                       <span
                         key={hex}
-                        className="w-5 h-5 rounded-full border border-white/30"
+                        className="w-5 h-5 rounded-full border border-[#c88d94]/35"
                         style={{ backgroundColor: hex }}
                       />
                     ))}
@@ -78,7 +82,7 @@ export const SettingsPage: React.FC = () => {
                 </div>
 
                 {active && (
-                  <span className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-[#142a26] text-white">
+                  <span className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-[#b5727b] text-white">
                     <Check className="w-4 h-4" />
                   </span>
                 )}
@@ -91,18 +95,18 @@ export const SettingsPage: React.FC = () => {
       {/* Optional Reminders */}
       <section className="haven-card p-5 sm:p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <Bell className="w-5 h-5" style={{ color: 'var(--haven-m2)' }} />
-          <h2 className="text-xl font-semibold text-white">
+          <Bell className="w-5 h-5 text-[#b5727b]" />
+          <h2 className="font-display text-2xl font-semibold text-[#3d2b2e]">
             Optional Check-in Reminder
           </h2>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-medium text-white">
+            <p className="text-sm font-medium text-[#3d2b2e]">
               Daily gentle reminder
             </p>
-            <p className="text-xs text-white/65">
+            <p className="text-xs text-[#7c6367]">
               A calm nudge to log your habits—no noisy pop-ups.
             </p>
           </div>
@@ -123,7 +127,7 @@ export const SettingsPage: React.FC = () => {
               className={`px-4 py-2 rounded-full text-xs font-semibold cursor-pointer ${
                 settings.remindersEnabled
                   ? 'haven-btn-mint'
-                  : 'border border-white/20 bg-white/10 text-white'
+                  : 'border border-[#c88d94]/35 bg-white/75 text-[#3d2b2e]'
               }`}
             >
               {settings.remindersEnabled ? 'Enabled' : 'Enable'}
@@ -132,9 +136,7 @@ export const SettingsPage: React.FC = () => {
         </div>
 
         {reminderStatus && (
-          <p className="text-xs" style={{ color: 'var(--haven-m2)' }}>
-            {reminderStatus}
-          </p>
+          <p className="text-xs text-[#b5727b]">{reminderStatus}</p>
         )}
       </section>
     </div>

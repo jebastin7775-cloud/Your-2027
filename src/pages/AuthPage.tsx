@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
 import { Lock, Mail, Sparkles, User } from 'lucide-react';
+import { Logo } from '../components/Logo';
+import { MorningBackdrop } from '../components/MorningBackdrop';
 import { useAuth } from '../contexts/AuthContext';
 import { validateEmail, validatePassword } from '../utils/validation';
 import '../styles/haven.css';
-
-const ROOM_VIDEO =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261118_005751_ccbea518-0364-45d9-8951-be0c8e36bd0a.mp4';
-const ROOM_POSTER =
-  'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_005657_e8371ddf-b918-4539-b7c2-07cd5010e4e6.png&w=1920&q=85';
 
 export const AuthPage: React.FC = () => {
   const { signInWithGoogle, signInWithEmail, signUpWithEmail, isFirebaseMode } =
@@ -67,55 +64,31 @@ export const AuthPage: React.FC = () => {
 
   return (
     <div className="haven-shell fixed inset-0 overflow-y-auto flex items-center justify-center p-4">
-      {/* Full-screen Room Video Background */}
-      <div className="fixed -inset-[3%] z-0 pointer-events-none">
-        <video
-          className="w-full h-full object-cover"
-          src={ROOM_VIDEO}
-          poster={ROOM_POSTER}
-          autoPlay
-          loop
-          muted
-          playsInline
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(circle at center, rgba(20,18,14,0.22) 0%, rgba(20,18,14,0.52) 100%)',
-          }}
-        />
-      </div>
+      <MorningBackdrop />
 
-      <div className="w-full max-w-md relative z-10 animate-page-in text-white">
+      <div className="w-full max-w-md relative z-10 animate-page-in text-[#3d2b2e]">
         <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-2.5 mb-2">
-            <span
-              className="w-3.5 h-3.5 rounded-full"
-              style={{ background: 'var(--haven-grad)' }}
-            />
-            <span className="text-3xl font-semibold tracking-tight text-white">
-              Your 2027
-            </span>
+          <div className="inline-flex justify-center mb-2">
+            <Logo size={42} showWordmark />
           </div>
-          <p className="text-sm italic text-white/80">
+          <p className="text-sm italic text-[#7c6367]">
             A little space to grow, one day at a time ♡
           </p>
         </div>
 
         <div className="haven-glass rounded-[32px] p-6 sm:p-8">
           <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-semibold text-white">
+            <h1 className="font-display text-3xl font-semibold text-[#3d2b2e]">
               {mode === 'signin' ? 'Welcome back' : 'Create your space'}
             </h1>
-            <span className="inline-flex items-center gap-1 text-xs px-3 py-1 rounded-full bg-white/15 text-white">
-              <Sparkles className="w-3 h-3" style={{ color: 'var(--haven-m1)' }} />
+            <span className="inline-flex items-center gap-1 text-xs px-3 py-1 rounded-full bg-[#f6e6e8] text-[#3d2b2e] border border-[#c88d94]/30">
+              <Sparkles className="w-3 h-3 text-[#b5727b]" />
               2027
             </span>
           </div>
 
           {!isFirebaseMode && (
-            <div className="mb-5 p-3 rounded-2xl text-xs leading-relaxed bg-white/10 border border-white/18 text-white/90">
+            <div className="mb-5 p-3 rounded-2xl text-xs leading-relaxed bg-[#fdf9f4]/85 border border-[#c88d94]/30 text-[#3d2b2e]">
               <strong>Local Preview Mode:</strong> Firebase keys are not set in{' '}
               <code>.env</code> yet. Create an account below to test everything
               locally with per-user data isolation.
@@ -125,7 +98,7 @@ export const AuthPage: React.FC = () => {
           {error && (
             <div
               role="alert"
-              className="mb-4 p-3 rounded-2xl text-xs bg-rose-500/25 border border-rose-300/40 text-white"
+              className="mb-4 p-3 rounded-2xl text-xs bg-[#f8e4e6] border border-[#d4969e] text-[#3d2b2e]"
             >
               {error}
             </div>
@@ -135,7 +108,7 @@ export const AuthPage: React.FC = () => {
             type="button"
             onClick={() => void handleGoogle()}
             disabled={submitting || !isFirebaseMode}
-            className="w-full py-2.5 px-4 rounded-full border border-white/25 bg-white/12 hover:bg-white/20 text-sm font-semibold text-white flex items-center justify-center gap-2.5 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-2.5 px-4 rounded-full border border-[#c88d94]/35 bg-white/85 hover:bg-white text-sm font-semibold text-[#3d2b2e] flex items-center justify-center gap-2.5 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -147,9 +120,9 @@ export const AuthPage: React.FC = () => {
           </button>
 
           <div className="my-5 flex items-center gap-3">
-            <div className="h-px flex-1 bg-white/18" />
-            <span className="text-xs text-white/60">or with email</span>
-            <div className="h-px flex-1 bg-white/18" />
+            <div className="h-px flex-1 bg-[#c88d94]/25" />
+            <span className="text-xs text-[#7c6367]">or with email</span>
+            <div className="h-px flex-1 bg-[#c88d94]/25" />
           </div>
 
           <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
@@ -157,12 +130,12 @@ export const AuthPage: React.FC = () => {
               <div>
                 <label
                   htmlFor="auth-name"
-                  className="block text-xs font-medium mb-1.5 text-white/75"
+                  className="block text-xs font-medium mb-1.5 text-[#7c6367]"
                 >
                   Your Name
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-white/55" />
+                  <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7c6367]" />
                   <input
                     id="auth-name"
                     type="text"
@@ -178,12 +151,12 @@ export const AuthPage: React.FC = () => {
             <div>
               <label
                 htmlFor="auth-email"
-                className="block text-xs font-medium mb-1.5 text-white/75"
+                className="block text-xs font-medium mb-1.5 text-[#7c6367]"
               >
                 Email
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-white/55" />
+                <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7c6367]" />
                 <input
                   id="auth-email"
                   type="email"
@@ -198,12 +171,12 @@ export const AuthPage: React.FC = () => {
             <div>
               <label
                 htmlFor="auth-password"
-                className="block text-xs font-medium mb-1.5 text-white/75"
+                className="block text-xs font-medium mb-1.5 text-[#7c6367]"
               >
                 Password
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-white/55" />
+                <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7c6367]" />
                 <input
                   id="auth-password"
                   type="password"
@@ -228,7 +201,7 @@ export const AuthPage: React.FC = () => {
             </button>
           </form>
 
-          <p className="mt-5 text-center text-xs text-white/70">
+          <p className="mt-5 text-center text-xs text-[#7c6367]">
             {mode === 'signin' ? (
               <>
                 New to Your 2027?{' '}
@@ -238,8 +211,7 @@ export const AuthPage: React.FC = () => {
                     setMode('signup');
                     setError(null);
                   }}
-                  className="font-semibold underline cursor-pointer"
-                  style={{ color: 'var(--haven-m2)' }}
+                  className="font-semibold underline cursor-pointer text-[#b5727b]"
                 >
                   Create an account
                 </button>
@@ -253,8 +225,7 @@ export const AuthPage: React.FC = () => {
                     setMode('signin');
                     setError(null);
                   }}
-                  className="font-semibold underline cursor-pointer"
-                  style={{ color: 'var(--haven-m2)' }}
+                  className="font-semibold underline cursor-pointer text-[#b5727b]"
                 >
                   Sign in
                 </button>
@@ -263,7 +234,7 @@ export const AuthPage: React.FC = () => {
           </p>
         </div>
 
-        <p className="mt-4 text-center text-[11px] text-white/65">
+        <p className="mt-4 text-center text-[11px] text-[#6c5458]">
           Your habits and journal entries are private to your account.
         </p>
       </div>

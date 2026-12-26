@@ -100,21 +100,21 @@ export const HabitModal: React.FC<HabitModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#3d2b2e]/25 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="habit-modal-title"
     >
-      <div className="haven-glass rounded-[28px] w-full max-w-md p-6 text-white animate-page-in">
+      <div className="haven-glass rounded-[28px] w-full max-w-md p-6 text-[#3d2b2e] animate-page-in">
         <div className="flex items-center justify-between mb-5">
-          <h2 id="habit-modal-title" className="text-2xl font-semibold text-white">
+          <h2 id="habit-modal-title" className="font-display text-2xl font-semibold text-[#3d2b2e]">
             {editingHabit ? 'Edit Habit' : 'New Habit'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+            className="p-1.5 rounded-full bg-white/75 hover:bg-white text-[#7c6367] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -123,7 +123,7 @@ export const HabitModal: React.FC<HabitModalProps> = ({
         {error && (
           <div
             role="alert"
-            className="mb-4 p-3 rounded-xl text-xs bg-rose-500/25 border border-rose-300/40 text-white"
+            className="mb-4 p-3 rounded-xl text-xs bg-[#f8e4e6] border border-[#d4969e] text-[#3d2b2e]"
           >
             {error}
           </div>
@@ -133,7 +133,7 @@ export const HabitModal: React.FC<HabitModalProps> = ({
           <div>
             <label
               htmlFor="habit-name"
-              className="block text-xs font-medium mb-1.5 text-white/75"
+              className="block text-xs font-medium mb-1.5 text-[#7c6367]"
             >
               Habit Name
             </label>
@@ -150,7 +150,7 @@ export const HabitModal: React.FC<HabitModalProps> = ({
           <div>
             <label
               htmlFor="habit-target"
-              className="block text-xs font-medium mb-1.5 text-white/75"
+              className="block text-xs font-medium mb-1.5 text-[#7c6367]"
             >
               Daily Target
             </label>
@@ -167,7 +167,7 @@ export const HabitModal: React.FC<HabitModalProps> = ({
           <div>
             <label
               htmlFor="habit-category"
-              className="block text-xs font-medium mb-1.5 text-white/75"
+              className="block text-xs font-medium mb-1.5 text-[#7c6367]"
             >
               Category
             </label>
@@ -188,7 +188,7 @@ export const HabitModal: React.FC<HabitModalProps> = ({
           <div>
             <label
               htmlFor="habit-frequency"
-              className="block text-xs font-medium mb-1.5 text-white/75"
+              className="block text-xs font-medium mb-1.5 text-[#7c6367]"
             >
               Frequency
             </label>
@@ -208,7 +208,7 @@ export const HabitModal: React.FC<HabitModalProps> = ({
 
           {frequency === 'custom' && (
             <div>
-              <span className="block text-xs font-medium mb-2 text-white/75">
+              <span className="block text-xs font-medium mb-2 text-[#7c6367]">
                 Select Days
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -221,13 +221,13 @@ export const HabitModal: React.FC<HabitModalProps> = ({
                       onClick={() => toggleCustomDay(opt.day)}
                       className="px-2.5 py-1.5 rounded-full text-xs font-semibold border cursor-pointer transition-colors"
                       style={{
-                        background: selected
-                          ? 'var(--haven-grad)'
-                          : 'rgba(255,255,255,0.08)',
-                        color: selected ? '#142a26' : '#ffffff',
+                        backgroundColor: selected
+                          ? '#b5727b'
+                          : 'rgba(255,255,255,0.75)',
+                        color: selected ? '#ffffff' : '#3d2b2e',
                         borderColor: selected
-                          ? 'rgba(255,255,255,0.45)'
-                          : 'rgba(255,255,255,0.18)',
+                          ? '#b5727b'
+                          : 'rgba(200, 141, 148, 0.35)',
                       }}
                     >
                       {opt.label}
@@ -242,7 +242,7 @@ export const HabitModal: React.FC<HabitModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-full text-sm font-medium border border-white/20 text-white/80 hover:bg-white/10 cursor-pointer"
+              className="px-4 py-2 rounded-full text-sm font-medium border border-[#c88d94]/35 text-[#7c6367] hover:bg-white/75 cursor-pointer"
             >
               Cancel
             </button>

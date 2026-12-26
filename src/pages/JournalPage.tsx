@@ -60,19 +60,19 @@ export const JournalPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5 text-white">
+    <div className="space-y-5 text-[#3d2b2e]">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold text-white">
+          <h1 className="font-display text-3xl font-semibold text-[#3d2b2e]">
             Private Journal
           </h1>
-          <p className="text-sm text-white/65">
+          <p className="text-sm text-[#7c6367]">
             A quiet, private space for daily reflections—visible only to you.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <Calendar className="w-4 h-4" style={{ color: 'var(--haven-m2)' }} />
+          <Calendar className="w-4 h-4 text-[#b5727b]" />
           <input
             aria-label="Journal date"
             type="date"
@@ -90,7 +90,7 @@ export const JournalPage: React.FC = () => {
           className="haven-card p-5 sm:p-6 lg:col-span-2 space-y-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xl font-semibold text-white">
+            <h2 className="font-display text-2xl font-semibold text-[#3d2b2e]">
               {formatReadableDate(selectedDate)}
             </h2>
             {existingEntry && (
@@ -98,7 +98,7 @@ export const JournalPage: React.FC = () => {
                 type="button"
                 onClick={() => void handleDelete()}
                 aria-label="Delete entry"
-                className="inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-full border border-white/20 bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs px-3 py-1.5 rounded-full border border-[#c88d94]/35 bg-white/75 hover:bg-white text-[#7c6367] cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 Delete
@@ -108,7 +108,7 @@ export const JournalPage: React.FC = () => {
 
           {/* Mood */}
           <div>
-            <span className="block text-xs font-medium mb-2 text-white/70">
+            <span className="block text-xs font-medium mb-2 text-[#7c6367]">
               How did today feel?
             </span>
             <div className="flex flex-wrap gap-2">
@@ -121,13 +121,9 @@ export const JournalPage: React.FC = () => {
                     onClick={() => setMood(m.value)}
                     className="px-3 py-1.5 rounded-full text-xs font-semibold border cursor-pointer transition-colors"
                     style={{
-                      background: active
-                        ? 'var(--haven-grad)'
-                        : 'rgba(255,255,255,0.08)',
-                      borderColor: active
-                        ? 'rgba(255,255,255,0.45)'
-                        : 'rgba(255,255,255,0.16)',
-                      color: active ? '#142a26' : '#ffffff',
+                      backgroundColor: active ? '#b5727b' : 'rgba(255,255,255,0.75)',
+                      borderColor: active ? '#b5727b' : 'rgba(200, 141, 148, 0.3)',
+                      color: active ? '#ffffff' : '#3d2b2e',
                     }}
                   >
                     {m.emoji} {m.label}
@@ -143,7 +139,7 @@ export const JournalPage: React.FC = () => {
               <div key={p.key}>
                 <label
                   htmlFor={`prompt-${p.key}`}
-                  className="block text-xs font-semibold mb-1.5 text-white/90"
+                  className="block text-xs font-semibold mb-1.5 text-[#3d2b2e]"
                 >
                   {p.label}
                 </label>
@@ -165,7 +161,7 @@ export const JournalPage: React.FC = () => {
           <div>
             <label
               htmlFor="journal-free-notes"
-              className="block text-xs font-semibold mb-1.5 text-white/90"
+              className="block text-xs font-semibold mb-1.5 text-[#3d2b2e]"
             >
               Free-form thoughts
             </label>
@@ -180,7 +176,7 @@ export const JournalPage: React.FC = () => {
           </div>
 
           <div className="flex items-center justify-between pt-1">
-            <span className="text-xs" style={{ color: 'var(--haven-m2)' }}>
+            <span className="text-xs text-[#b5727b]">
               {savedNotice ? 'Entry saved privately ♡' : ''}
             </span>
             <button
@@ -195,9 +191,11 @@ export const JournalPage: React.FC = () => {
 
         {/* Past Entries Sidebar */}
         <aside className="haven-card p-5 space-y-3 h-fit">
-          <h2 className="text-lg font-semibold text-white">Past Entries</h2>
+          <h2 className="font-display text-xl font-semibold text-[#3d2b2e]">
+            Past Entries
+          </h2>
           {journalEntries.length === 0 ? (
-            <p className="text-xs leading-relaxed text-white/65">
+            <p className="text-xs leading-relaxed text-[#7c6367]">
               Your saved journal pages will appear here so you can revisit them anytime.
             </p>
           ) : (
@@ -217,14 +215,14 @@ export const JournalPage: React.FC = () => {
                     className={`w-full text-left p-3 rounded-2xl border transition-colors cursor-pointer ${
                       active
                         ? 'haven-mint-card'
-                        : 'bg-white/6 border-white/14 hover:bg-white/12 text-white'
+                        : 'bg-white/60 border-[#c88d94]/25 hover:bg-white/85 text-[#3d2b2e]'
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs font-semibold">
                       <span>{entry.date}</span>
                       {entry.mood && <span>{entry.mood}</span>}
                     </div>
-                    <p className="text-xs mt-1 line-clamp-2 opacity-80">
+                    <p className="text-xs mt-1 line-clamp-2 text-[#7c6367]">
                       {preview}
                     </p>
                   </button>

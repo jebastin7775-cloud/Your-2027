@@ -13,12 +13,9 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useData } from '../contexts/DataContext';
+import { Logo } from './Logo';
+import { MorningBackdrop } from './MorningBackdrop';
 import '../styles/haven.css';
-
-const ROOM_VIDEO =
-  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261118_005751_ccbea518-0364-45d9-8951-be0c8e36bd0a.mp4';
-const ROOM_POSTER =
-  'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_005657_e8371ddf-b918-4539-b7c2-07cd5010e4e6.png&w=1920&q=85';
 
 export type AppTab =
   | 'dashboard'
@@ -60,7 +57,7 @@ const RAIL_ITEMS: {
   { id: 'habits', label: 'Routine', icon: CheckSquare },
   { id: 'monthly', label: 'Monthly', icon: CalendarDays },
   { id: 'journal', label: 'Journal', icon: BookHeart },
-  { id: 'settings', label: 'Settings', icon: Settings },
+  { id: 'settings', label: 'Themes', icon: Settings },
 ];
 
 export const Layout: React.FC<LayoutProps> = ({
@@ -74,15 +71,12 @@ export const Layout: React.FC<LayoutProps> = ({
   const { user, signOut, isFirebaseMode } = useAuth();
   const { error, clearError } = useData();
 
-  const roomRef = useRef<HTMLDivElement | null>(null);
-  const uiLayerRef = useRef<HTMLDivElement | null>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const [pillStyle, setPillStyle] = useState<{ left: number; width: number }>({
     left: 0,
     width: 0,
   });
 
-  // Update sliding white tab indicator
   useEffect(() => {
     const btn = tabRefs.current[activeTab];
     if (btn) {
@@ -90,95 +84,17 @@ export const Layout: React.FC<LayoutProps> = ({
     }
   }, [activeTab]);
 
-  // Smooth mouse 3D parallax (desktop only, respects reduced motion)
-  useEffect(() => {
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-    if (reduced || window.innerWidth <= 900) return;
-
-    let targetX = 0;
-    let targetY = 0;
-    let sx = 0;
-    let sy = 0;
-    let rafId = 0;
-
-    const onMove = (e: MouseEvent) => {
-      targetX = (e.clientX / window.innerWidth - 0.5) * 2;
-      targetY = (e.clientY / window.innerHeight - 0.5) * 2;
-    };
-
-    const tick = () => {
-      sx += (targetX - sx) * 0.05;
-      sy += (targetY - sy) * 0.05;
-
-      if (roomRef.current) {
-        roomRef.current.style.transform = `scale(1.04) translate(${sx * 18}px, ${sy * 12}px)`;
-      }
-      if (uiLayerRef.current) {
-        uiLayerRef.current.style.transform = `rotateY(${sx * 3.5}deg) rotateX(${-sy * 2.5}deg) translate(${sx * -12}px, ${sy * -8}px)`;
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-
-    window.addEventListener('mousemove', onMove);
-    rafId = requestAnimationFrame(tick);
-
-    return () => {
-      window.removeEventListener('mousemove', onMove);
-      cancelAnimationFrame(rafId);
-    };
-  }, []);
-
   const dimOpacity = roomLightsOn
-    ? ((100 - roomBrightness) / 100) * 0.28
-    : 0.34;
-  const sunOpacity = roomLightsOn ? (roomBrightness / 100) * 0.9 : 0.12;
+    ? ((100 - roomBrightness) / 100) * 0.16
+    : 0.24;
 
   return (
     <div className="haven-shell fixed inset-0 overflow-y-auto md:overflow-hidden">
-      {/* Full-screen Looping Living Room Video */}
-      <div
-        ref={roomRef}
-        className="fixed -inset-[3%] z-0 transition-transform duration-150 ease-out pointer-events-none"
-      >
-        <video
-          className="w-full h-full object-cover"
-          src={ROOM_VIDEO}
-          poster={ROOM_POSTER}
-          autoPlay
-          loop
-          muted
-          playsInline
-        />
-        <div
-          className="absolute inset-0 transition-opacity duration-1000"
-          style={{
-            opacity: sunOpacity,
-            background:
-              'radial-gradient(40% 50% at 18% 30%, rgba(255,236,190,0.35), transparent 70%)',
-          }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(circle at center, transparent 55%, rgba(20,18,14,0.42) 100%)',
-          }}
-        />
-        <div
-          className="absolute inset-0 transition-opacity duration-1000"
-          style={{
-            backgroundColor: '#1b1a14',
-            opacity: dimOpacity,
-          }}
-        />
-      </div>
+      <MorningBackdrop dimOpacity={dimOpacity} />
 
       {/* Spatial Stage */}
       <div className="haven-stage relative z-10 min-h-full md:h-full flex flex-col items-center justify-start md:justify-center px-3 sm:px-6 py-4 md:py-6">
-        <div
-          ref={uiLayerRef}
-          className="haven-ui-layer w-full max-w-[1160px] flex flex-col items-center gap-4"
-        >
+        <div className="haven-ui-layer w-full max-w-[1160px] flex flex-col items-center gap-4">
           {/* Top Centre Pill Tab Bar */}
           <div className="w-full flex items-center justify-center gap-3">
             <nav
@@ -187,12 +103,13 @@ export const Layout: React.FC<LayoutProps> = ({
             >
               <div
                 aria-hidden="true"
-                className="hidden md:block absolute top-1.5 bottom-1.5 rounded-full bg-white shadow-sm pointer-events-none"
+                className="hidden md:block absolute top-1.5 bottom-1.5 rounded-full shadow-sm pointer-events-none"
                 style={{
                   left: pillStyle.left,
                   width: pillStyle.width,
+                  background: 'linear-gradient(135deg, #ffffff 0%, #fdf9f4 100%)',
                   transition:
-                    'left 0.7s var(--haven-spring), width 0.7s var(--haven-spring)',
+                    'left 0.6s var(--haven-spring), width 0.6s var(--haven-spring)',
                 }}
               />
               {NAV_ITEMS.map((item) => {
@@ -208,9 +125,9 @@ export const Layout: React.FC<LayoutProps> = ({
                     onClick={() => onSelectTab(item.id)}
                     className="relative z-10 flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer"
                     style={{
-                      color: active ? '#1b1d19' : 'rgba(255,255,255,0.88)',
+                      color: active ? '#3d2b2e' : '#6c5458',
                       backgroundColor: active
-                        ? 'rgba(255,255,255,0.92)'
+                        ? 'rgba(255,255,255,0.9)'
                         : 'transparent',
                     }}
                   >
@@ -226,7 +143,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   onClick={onOpenNewHabit}
                   title="Add new habit"
                   aria-label="Add new habit"
-                  className="relative z-10 w-9 h-9 rounded-full flex items-center justify-center text-white/85 hover:text-white hover:rotate-90 transition-transform duration-300 cursor-pointer shrink-0"
+                  className="relative z-10 w-9 h-9 rounded-full flex items-center justify-center text-[#6c5458] hover:text-[#3d2b2e] hover:rotate-90 transition-transform duration-300 cursor-pointer shrink-0"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -234,7 +151,7 @@ export const Layout: React.FC<LayoutProps> = ({
             </nav>
           </div>
 
-          {/* Spatial Row: Left Icon Rail + Main Frosted-Glass Window */}
+          {/* Spatial Row: Left Icon Rail + Main Translucent Ivory/Blush Window */}
           <div className="w-full flex items-center justify-center gap-4">
             {/* Left Slim Icon Rail */}
             <aside
@@ -251,10 +168,13 @@ export const Layout: React.FC<LayoutProps> = ({
                     onClick={() => onSelectTab(item.id)}
                     title={item.label}
                     aria-label={item.label}
-                    className="w-11 h-11 rounded-full flex items-center justify-center transition-all hover:scale-108 cursor-pointer"
+                    className="w-11 h-11 rounded-full flex items-center justify-center transition-all hover:scale-105 cursor-pointer"
                     style={{
                       backgroundColor: active ? '#ffffff' : 'transparent',
-                      color: active ? '#1b1d19' : 'rgba(255,255,255,0.85)',
+                      color: active ? '#b5727b' : '#6c5458',
+                      boxShadow: active
+                        ? '0 4px 12px rgba(181, 114, 123, 0.2)'
+                        : 'none',
                     }}
                   >
                     <Icon className="w-4 h-4" />
@@ -263,23 +183,20 @@ export const Layout: React.FC<LayoutProps> = ({
               })}
             </aside>
 
-            {/* Main Frosted-Glass Window */}
+            {/* Main Frosted Journal Window */}
             <main className="haven-glass rounded-[32px] w-full md:h-[min(650px,calc(100vh-128px))] flex flex-col overflow-hidden">
               {/* Compact Window Top Bar */}
-              <div className="px-5 sm:px-7 pt-4 pb-3 flex items-center justify-between gap-3 border-b border-white/12 shrink-0">
+              <div className="px-5 sm:px-7 pt-4 pb-3 flex items-center justify-between gap-3 border-b border-[#c88d94]/20 shrink-0">
                 <div className="flex items-center gap-2.5">
-                  <span
-                    className="w-2.5 h-2.5 rounded-full"
-                    style={{ background: 'var(--haven-grad)' }}
-                  />
-                  <span className="text-sm font-semibold tracking-tight text-white">
+                  <Logo size={30} showWordmark={false} />
+                  <span className="font-display text-xl font-semibold tracking-tight text-[#3d2b2e]">
                     Your 2027
                   </span>
-                  <span className="hidden sm:inline text-xs text-white/60 italic">
+                  <span className="hidden sm:inline text-xs text-[#7c6367] italic">
                     A little space to grow, one day at a time ♡
                   </span>
                   {!isFirebaseMode && (
-                    <span className="hidden md:inline-flex text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-white/75">
+                    <span className="hidden md:inline-flex text-[10px] px-2.5 py-0.5 rounded-full bg-[#f6e6e8] text-[#7c6367] border border-[#c88d94]/25">
                       Local Preview
                     </span>
                   )}
@@ -287,7 +204,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
                 <div className="flex items-center gap-2">
                   {user && (
-                    <span className="text-xs font-medium text-white/80 max-w-[140px] truncate">
+                    <span className="text-xs font-medium text-[#6c5458] max-w-[140px] truncate">
                       {user.displayName}
                     </span>
                   )}
@@ -296,7 +213,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     onClick={() => onSelectTab('settings')}
                     aria-label="Settings"
                     title="Settings"
-                    className="lg:hidden p-2 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+                    className="lg:hidden p-2 rounded-full bg-white/70 hover:bg-white text-[#3d2b2e] cursor-pointer"
                   >
                     <Settings className="w-3.5 h-3.5" />
                   </button>
@@ -306,7 +223,7 @@ export const Layout: React.FC<LayoutProps> = ({
                       onClick={() => void signOut()}
                       aria-label="Sign out"
                       title="Sign out"
-                      className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer transition-colors"
+                      className="p-2 rounded-full bg-white/70 hover:bg-white text-[#3d2b2e] cursor-pointer transition-colors border border-[#c88d94]/20"
                     >
                       <LogOut className="w-3.5 h-3.5" />
                     </button>
@@ -319,7 +236,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 {error && (
                   <div
                     role="alert"
-                    className="mb-4 px-4 py-3 rounded-2xl flex items-center justify-between gap-3 text-xs bg-rose-500/20 border border-rose-300/35 text-white"
+                    className="mb-4 px-4 py-3 rounded-2xl flex items-center justify-between gap-3 text-xs bg-[#f8e4e6] border border-[#d4969e] text-[#3d2b2e]"
                   >
                     <span>{error}</span>
                     <button
