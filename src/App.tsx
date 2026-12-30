@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { GlowCursor } from './components/GlowCursor';
 import { HabitModal } from './components/HabitModal';
 import { Layout, type AppTab } from './components/Layout';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
@@ -106,6 +107,7 @@ export function App() {
     <ThemeProvider>
       <AuthProvider>
         <DataProvider>
+          <GlowCursor />
           <AuthenticatedApp />
         </DataProvider>
       </AuthProvider>
