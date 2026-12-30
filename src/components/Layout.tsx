@@ -3,7 +3,6 @@ import {
   BookHeart,
   CalendarDays,
   CheckSquare,
-  Home,
   LayoutDashboard,
   LogOut,
   Plus,
@@ -23,7 +22,6 @@ export type AppTab =
   | 'monthly'
   | 'yearly'
   | 'journal'
-  | 'haven'
   | 'settings';
 
 interface LayoutProps {
@@ -45,7 +43,6 @@ const NAV_ITEMS: {
   { id: 'monthly', label: 'Monthly', icon: CalendarDays },
   { id: 'yearly', label: '2027', icon: Sparkles },
   { id: 'journal', label: 'Journal', icon: BookHeart },
-  { id: 'haven', label: 'Haven', icon: Home },
 ];
 
 const RAIL_ITEMS: {

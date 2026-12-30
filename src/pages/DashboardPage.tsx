@@ -7,6 +7,7 @@ import {
   Sparkles,
   Wand2,
 } from 'lucide-react';
+import { GrowthTreeCard } from '../components/GrowthTreeCard';
 import { ProgressRing } from '../components/ProgressRing';
 import { MOTIVATIONAL_MESSAGES } from '../constants/habits';
 import { useAuth } from '../contexts/AuthContext';
@@ -15,12 +16,13 @@ import { formatReadableDate, getTodayKey } from '../utils/dates';
 import {
   calculateCurrentStreak,
   calculateDailyProgress,
+  calculateGrowthTreeProgress,
   calculateWeeklyProgress,
 } from '../utils/progress';
 
 interface DashboardPageProps {
   onOpenNewHabit: () => void;
-  onNavigateTab: (tab: 'habits' | 'monthly' | 'yearly' | 'journal' | 'haven') => void;
+  onNavigateTab: (tab: 'habits' | 'monthly' | 'yearly' | 'journal') => void;
 }
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({
@@ -50,6 +52,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
   const weekly = useMemo(
     () => calculateWeeklyProgress(habits, checkIns, todayKey),
+    [habits, checkIns, todayKey]
+  );
+
+  const growthTree = useMemo(
+    () => calculateGrowthTreeProgress(habits, checkIns, todayKey),
     [habits, checkIns, todayKey]
   );
 
@@ -135,7 +142,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       </section>
 
       {/* Key Metrics */}
-      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="haven-card p-5">
           <p className="text-xs font-medium text-[#7c6367]">Today’s Progress</p>
           <p className="font-display text-3xl font-semibold mt-1 text-[#3d2b2e]">
@@ -160,6 +167,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             {streak >= 7 ? 'Beautiful momentum!' : 'Show up gently each day'}
           </p>
         </div>
+
+        <GrowthTreeCard growth={growthTree} />
 
         <div className="haven-card p-5">
           <p className="text-xs font-medium mb-2 text-[#7c6367]">Last 7 Days</p>

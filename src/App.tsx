@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { GlowCursor } from './components/GlowCursor';
 import { HabitModal } from './components/HabitModal';
 import { Layout, type AppTab } from './components/Layout';
+import { MochiCompanion } from './components/MochiCompanion';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { DataProvider, useData } from './contexts/DataContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { AuthPage } from './pages/AuthPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { HabitsPage } from './pages/HabitsPage';
-import { HavenPage } from './pages/HavenPage';
 import { JournalPage } from './pages/JournalPage';
 import { MonthlyProgressPage } from './pages/MonthlyProgressPage';
 import { SettingsPage } from './pages/SettingsPage';
@@ -17,12 +17,10 @@ import type { Habit } from './types';
 
 function AuthenticatedApp() {
   const { user, loading } = useAuth();
-  const { addHabit, updateHabit } = useData();
+  const { addHabit, updateHabit, latestCompanionEvent } = useData();
   const [activeTab, setActiveTab] = useState<AppTab>('dashboard');
   const [modalOpen, setModalOpen] = useState(false);
   const [editingHabit, setEditingHabit] = useState<Habit | null>(null);
-  const [roomBrightness, setRoomBrightness] = useState(72);
-  const [roomLightsOn, setRoomLightsOn] = useState(true);
 
   if (loading) {
     return (
@@ -54,8 +52,6 @@ function AuthenticatedApp() {
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         onOpenNewHabit={openNewHabit}
-        roomBrightness={roomBrightness}
-        roomLightsOn={roomLightsOn}
       >
         {activeTab === 'dashboard' && (
           <DashboardPage
@@ -72,14 +68,6 @@ function AuthenticatedApp() {
         {activeTab === 'monthly' && <MonthlyProgressPage />}
         {activeTab === 'yearly' && <YearlyOverviewPage />}
         {activeTab === 'journal' && <JournalPage />}
-        {activeTab === 'haven' && (
-          <HavenPage
-            brightness={roomBrightness}
-            onBrightnessChange={setRoomBrightness}
-            lightsOn={roomLightsOn}
-            onLightsChange={setRoomLightsOn}
-          />
-        )}
         {activeTab === 'settings' && <SettingsPage />}
       </Layout>
 
@@ -98,6 +86,8 @@ function AuthenticatedApp() {
           }
         }}
       />
+
+      <MochiCompanion latestEvent={latestCompanionEvent} />
     </>
   );
 }

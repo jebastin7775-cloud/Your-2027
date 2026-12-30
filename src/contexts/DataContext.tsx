@@ -1,7 +1,14 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { STARTER_HABIT_TEMPLATE } from '../constants/habits';
 import { DEFAULT_SETTINGS, repository } from '../services/repository';
+import { getTodayKey } from '../utils/dates';
+import {
+  calculateCurrentStreak,
+  calculateDailyProgress,
+  calculateGrowthTreeProgress,
+} from '../utils/progress';
 import type {
+  CompanionEvent,
   DailyCheckIn,
   Habit,
   JournalEntry,
@@ -19,6 +26,7 @@ interface DataContextValue {
   settings: UserSettings;
   loading: boolean;
   error: string | null;
+  latestCompanionEvent: CompanionEvent | null;
   clearError: () => void;
   addHabit: (
     input: Omit<Habit, 'id' | 'userId' | 'createdAt'>
@@ -54,6 +62,8 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = useState<UserSettings>({ ...DEFAULT_SETTINGS });
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [latestCompanionEvent, setLatestCompanionEvent] =
+    useState<CompanionEvent | null>(null);
 
   const loadAll = useCallback(async (uid: string) => {
     setLoading(true);
@@ -178,9 +188,47 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
       updatedAt: new Date().toISOString(),
     };
 
-    setCheckIns((prev) => ({ ...prev, [dateKey]: nextCheckIn }));
+    const nextCheckIns = { ...checkIns, [dateKey]: nextCheckIn };
+    setCheckIns(nextCheckIns);
     try {
       await repository.saveCheckIn(user.uid, nextCheckIn);
+      const growth = calculateGrowthTreeProgress(
+        habits,
+        nextCheckIns,
+        getTodayKey()
+      );
+      const nextSettings: UserSettings = {
+        ...settings,
+        growthTree: {
+          stage: growth.stage,
+          totalPoints: growth.totalPoints,
+          updatedAt: new Date().toISOString(),
+        },
+      };
+      setSettings(nextSettings);
+      await repository.saveSettings(user.uid, nextSettings);
+
+      if (!exists) {
+        const daily = calculateDailyProgress(habits, nextCheckIns, dateKey);
+        const streak = calculateCurrentStreak(
+          habits,
+          nextCheckIns,
+          getTodayKey()
+        );
+        const habitName =
+          habits.find((h) => h.id === habitId)?.name ?? 'Habit';
+        setLatestCompanionEvent({
+          id: `${dateKey}:${habitId}:${Date.now()}`,
+          type:
+            daily.total > 0 && daily.percentage === 100
+              ? 'all_daily_completed'
+              : 'habit_completed',
+          habitName,
+          completedToday: daily.completed,
+          totalToday: daily.total,
+          streak,
+        });
+      }
     } catch (err) {
       setCheckIns((prev) => ({ ...prev, [dateKey]: current }));
       setError(err instanceof Error ? err.message : 'Could not save check-in.');
@@ -274,6 +322,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         settings,
         loading,
         error,
+        latestCompanionEvent,
         clearError: () => setError(null),
         addHabit,
         updateHabit,

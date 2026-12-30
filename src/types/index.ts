@@ -64,12 +64,42 @@ export type ThemeId =
   | 'rosewater'
   | 'dusk-plum';
 
+export interface GrowthTreeSnapshot {
+  stage: number;
+  totalPoints: number;
+  updatedAt: string;
+}
+
+export interface CompanionEvent {
+  id: string;
+  type: 'habit_completed' | 'all_daily_completed';
+  habitName: string;
+  completedToday: number;
+  totalToday: number;
+  streak: number;
+}
+
+export interface CompanionStats {
+  displayName: string;
+  dailyCompleted: number;
+  dailyTotal: number;
+  dailyPercentage: number;
+  pendingHabitNames: string[];
+  streak: number;
+  weeklyCompleted: number;
+  monthlyPercentage: number;
+  growthStageName: string;
+  growthPoints: number;
+}
+
 export interface UserSettings {
   theme: ThemeId;
   remindersEnabled: boolean;
   reminderTime: string; // HH:mm
   onboarded: boolean;
   yearEndReflection?: string;
+  growthTree?: GrowthTreeSnapshot;
+  companionMuted?: boolean;
 }
 
 export interface AppUser {

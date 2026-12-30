@@ -290,12 +290,126 @@
   }
 }
 
+@keyframes treeFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(0.6deg);
+  }
+}
+
+.tree-float {
+  transform-origin: bottom center;
+  animation: treeFloat 5.5s ease-in-out infinite;
+}
+
+@keyframes petalFallA {
+  0% {
+    opacity: 0;
+    transform: translate(0, -6px) rotate(0deg) scale(0.85);
+  }
+  18% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-14px, 52px) rotate(140deg) scale(1);
+  }
+}
+
+@keyframes petalFallB {
+  0% {
+    opacity: 0;
+    transform: translate(0, -4px) rotate(15deg) scale(0.8);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  82% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(12px, 48px) rotate(-120deg) scale(0.95);
+  }
+}
+
+.petal-fall-a {
+  animation: petalFallA 5.2s ease-in-out infinite;
+}
+
+.petal-fall-b {
+  animation: petalFallB 6.4s ease-in-out 1.4s infinite;
+}
+
+@keyframes mochiFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes mochiBounce {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  35% {
+    transform: translateY(-8px) scale(1.05, 0.96);
+  }
+  65% {
+    transform: translateY(-2px) scale(0.98, 1.03);
+  }
+}
+
+@keyframes mochiCelebrate {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-10px) rotate(-6deg) scale(1.07);
+  }
+  50% {
+    transform: translateY(-3px) rotate(0deg) scale(1);
+  }
+  75% {
+    transform: translateY(-10px) rotate(6deg) scale(1.07);
+  }
+}
+
+.mochi-float {
+  animation: mochiFloat 3.6s ease-in-out infinite;
+}
+
+.mochi-bounce {
+  animation: mochiBounce 0.75s var(--haven-spring) 2;
+}
+
+.mochi-celebrate {
+  animation: mochiCelebrate 0.95s ease-in-out 3;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .haven-ui-layer,
   .haven-ken-burns,
   .haven-eq-bar,
   .haven-curtain,
-  .haven-spin {
+  .haven-spin,
+  .tree-float,
+  .petal-fall-a,
+  .petal-fall-b,
+  .mochi-float,
+  .mochi-bounce,
+  .mochi-celebrate {
     animation: none !important;
   }
 }

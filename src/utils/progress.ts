@@ -398,3 +398,156 @@ export function calculateYearlyStats(
     yearHeatmap,
   };
 }
+
+export interface GrowthStageDefinition {
+  stage: 1 | 2 | 3 | 4 | 5 | 6;
+  name:
+    | 'Seed'
+    | 'Sprout'
+    | 'Young Tree'
+    | 'Growing Tree'
+    | 'Blooming Tree'
+    | 'Full Bloom';
+  subtitle: string;
+  minPoints: number;
+}
+
+export const GROWTH_STAGES: readonly GrowthStageDefinition[] = [
+  {
+    stage: 1,
+    name: 'Seed',
+    subtitle: 'Starting the journey',
+    minPoints: 0,
+  },
+  {
+    stage: 2,
+    name: 'Sprout',
+    subtitle: 'First few completed habits',
+    minPoints: 10,
+  },
+  {
+    stage: 3,
+    name: 'Young Tree',
+    subtitle: 'Building consistency',
+    minPoints: 35,
+  },
+  {
+    stage: 4,
+    name: 'Growing Tree',
+    subtitle: 'Maintaining good habits',
+    minPoints: 85,
+  },
+  {
+    stage: 5,
+    name: 'Blooming Tree',
+    subtitle: 'Strong consistency',
+    minPoints: 180,
+  },
+  {
+    stage: 6,
+    name: 'Full Bloom',
+    subtitle: 'Excellent long-term consistency',
+    minPoints: 320,
+  },
+] as const;
+
+export interface GrowthTreeProgress {
+  stage: 1 | 2 | 3 | 4 | 5 | 6;
+  stageName: GrowthStageDefinition['name'];
+  stageSubtitle: string;
+  totalPoints: number;
+  totalCompletedHabits: number;
+  activeDays: number;
+  nextStageName: GrowthStageDefinition['name'] | null;
+  nextStagePoints: number | null;
+  pointsToNextStage: number;
+  progressToNextStage: number;
+  isPausedToday: boolean;
+}
+
+/**
+ * Calculates Growth Tree stage and points from actual stored habit-completion data.
+ * Missing a day pauses growth (earns 0 points) rather than reducing points or resetting the tree.
+ */
+export function calculateGrowthTreeProgress(
+  habits: Habit[],
+  checkInMap: CheckInMap,
+  referenceDateKey: string
+): GrowthTreeProgress {
+  const habitIds = new Set(habits.map((h) => h.id));
+  let totalPoints = 0;
+  let totalCompletedHabits = 0;
+  let activeDays = 0;
+
+  for (const [dateKey, entry] of Object.entries(checkInMap)) {
+    const validCompleted = entry.completedHabitIds.filter((id) =>
+      habitIds.has(id)
+    );
+    const count = validCompleted.length;
+    if (count <= 0) continue;
+
+    activeDays += 1;
+    totalCompletedHabits += count;
+
+    // 5 pts per completed habit + 3 pts daily consistency bonus
+    totalPoints += count * 5 + 3;
+
+    // +5 full-day bloom bonus when all scheduled habits for that date are completed
+    const scheduledCount = habits.filter((h) =>
+      isHabitScheduledOnDate(h, dateKey)
+    ).length;
+    if (scheduledCount > 0 && count >= scheduledCount) {
+      totalPoints += 5;
+    }
+  }
+
+  let currentIndex = 0;
+  for (let i = GROWTH_STAGES.length - 1; i >= 0; i--) {
+    if (totalPoints >= GROWTH_STAGES[i].minPoints) {
+      currentIndex = i;
+      break;
+    }
+  }
+
+  const currentStage = GROWTH_STAGES[currentIndex];
+  const nextStage =
+    currentIndex < GROWTH_STAGES.length - 1
+      ? GROWTH_STAGES[currentIndex + 1]
+      : null;
+
+  let progressToNextStage = 100;
+  let pointsToNextStage = 0;
+  if (nextStage) {
+    const span = nextStage.minPoints - currentStage.minPoints;
+    const gainedInStage = totalPoints - currentStage.minPoints;
+    progressToNextStage = Math.min(
+      100,
+      Math.max(0, Math.round((gainedInStage / span) * 100))
+    );
+    pointsToNextStage = Math.max(0, nextStage.minPoints - totalPoints);
+  }
+
+  const todaySummary = calculateDailyProgress(
+    habits,
+    checkInMap,
+    referenceDateKey
+  );
+  const isPausedToday =
+    totalCompletedHabits > 0 &&
+    todaySummary.total > 0 &&
+    todaySummary.completed === 0;
+
+  return {
+    stage: currentStage.stage,
+    stageName: currentStage.name,
+    stageSubtitle: currentStage.subtitle,
+    totalPoints,
+    totalCompletedHabits,
+    activeDays,
+    nextStageName: nextStage ? nextStage.name : null,
+    nextStagePoints: nextStage ? nextStage.minPoints : null,
+    pointsToNextStage,
+    progressToNextStage,
+    isPausedToday,
+  };
+}
